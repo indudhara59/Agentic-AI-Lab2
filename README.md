@@ -8,7 +8,8 @@ Agentic Software Engineering, WS 2026/27, Paderborn University.
 | Pawankumar Ravish | _to fill in_ |
 | Santosh Jayanth Amara | _to fill in_ |
 
-Who did what: [CONTRIBUTIONS.md](CONTRIBUTIONS.md). The provided starter README (gateway access, models,
+**Start here: [RESULTS.md](RESULTS.md)** - every result on one page, with figures.
+Who did what: [CONTRIBUTIONS.md](CONTRIBUTIONS.md). Video outline: [VIDEO_PLAN.md](VIDEO_PLAN.md). The provided starter README (gateway access, models,
 budget, troubleshooting) is kept as [STARTER_README.md](STARTER_README.md).
 
 ## Layout
@@ -56,6 +57,12 @@ uv run python -m task1_short_term.analyze --results task1_short_term/results/raw
 uv run python -m task1_short_term.compaction_loss task1_short_term/logs --out task1_short_term/results/compaction_loss.md
 uv run python -m task2_long_term.analyze --results task2_long_term/results/raw --logs task2_long_term/logs --out task2_long_term/results
 uv run python task3_economics/cost_report.py task3_economics/logs/* --out task3_economics/results
+```
+
+The figures in `task*/results/figures/` are drawn from those tables:
+
+```bash
+uv run --with matplotlib python make_figures.py
 ```
 
 Every script accepts `MODEL=fake` (Task 3: `LUNA=fake MINI=fake`) and `OUT=<folder>` for a free smoke test;
