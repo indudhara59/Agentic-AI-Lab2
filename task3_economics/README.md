@@ -65,7 +65,9 @@ cache hit rate, the four terms), `results/cost_per_trajectory.csv`, `results/lon
 ## Results (cache off, 12 Dec 2026; bench configurations 2 runs × 10 tasks, retry loops 1 run × 10 tasks)
 
 From `results/cost_per_config.md`. Call cost = term 1 (pricing.json, cached rate included); the gateway's
-own `cost_usd` agrees within 1-2 % (`billed_cost_gateway`). Total = all four terms.
+own `cost_usd` (`billed_cost_gateway`) is 0-1.2 % lower: the gateway bills some uncached first calls of luna
+below the list price; in `retry_fresh` the gap is 2.2 % because 16 gpt-4o-mini calls came back without a
+gateway cost. We report the `pricing.json` figure, as the lab sheet asks. Total = all four terms.
 
 | Configuration | solved | call cost | call cost / success | cache hit | latency / task | total / success |
 |---|---|---|---|---|---|---|

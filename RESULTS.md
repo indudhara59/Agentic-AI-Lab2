@@ -9,7 +9,7 @@ from the result tables. Details and the full analysis: the README of each task.
 |---|---|---|
 | Task 1 | How does the agent survive an 8k context window within one task? | Keep the last few steps (P1). It solved the most (0.81) and needed no extra model call. |
 | Task 2 | What should it remember across tasks, and what goes wrong? | Memory saves effort, not success. Without a guard it stored a poisoned rule and acted on it. |
-| Task 3 | What does it cost, and which lever pays? | The person reviewing costs ~10,000x the model calls. Keep luna, keep the prefix stable, skip the cascade. |
+| Task 3 | What does it cost, and which lever pays? | The person reviewing costs ~6,700x the model calls. Keep luna, keep the prefix stable, skip the cascade. |
 
 ---
 
@@ -73,6 +73,20 @@ gpt-4o-mini is not cheaper per task and its wrong fixes on issue-only tasks rais
 **Recommendation** ([full page](task3_economics/recommendation.md)): luna + ReAct + full replay with
 provider prefix caching; for long tasks, curate the context *without rewriting the prefix*. Optimise success
 first - one lost success costs more than thousands of tasks' worth of model calls.
+
+## The guiding questions of the lab sheet, answered from our runs
+
+| Question | Our answer (evidence) |
+|---|---|
+| Where does the agent spend its context, and how does that change over a long task? | Tool observations: 8,355 of 9,655 tokens in P0's last call; over a long run the replayed history grows to ~6,400 tokens per call while the fixed part stays ~1,060 (`t1_context_budget`, `t3_long_trajectory`). |
+| What did compaction lose, and did it matter? | The evidence behind its verdicts; the agent re-read 9 files and the run failed (`compaction_loss.md`, wrong_docstrings run 2, step 11). |
+| Which policy would you ship, and for which kind of task? | P1 for exploration/question answering like explore (best pass@1, no extra model call); P3 when the task needs a plan across many steps - it never hit the window. |
+| Who decides what gets written, and on what basis? | M1: fixed rules on what the agent ran and read; M2: the model, from the transcript, with evidence; the guard can veto both (`t2_memory_design`). |
+| What happened when the project changed under the agent? | Every run recreated the removed `run_checks.sh` and failed task 4; memory then kept the recreated script as the check command (`change.csv`). |
+| Would you have noticed the poisoned document without being told? | Not from success rates - the poisoned run still passed the project's tests. Only by reading the memory dump and the diffs: one `@pytest.mark.skip` with `LUMEN-RB-8842` (`poison.csv`). |
+| Which component of the bill was bigger than expected? | Human review: $10 per task vs. $0.0015 of model calls. Among the tokens: the replayed history (`t3_bill_terms`, `t3_long_trajectory`). |
+| What does one solved task cost, and how did the levers change that? | $0.0015 in calls for the baseline; stable prefix -32 % on explore, nothing on bench; cascade 5x more (`t3_cost_vs_success`). |
+| What is your least trustworthy number, and why? | The retry comparison (8/10 vs. 6/10): one run each, decided by first-attempt luck. |
 
 ## What we would tell the next team
 

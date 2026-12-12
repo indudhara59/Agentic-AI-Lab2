@@ -109,7 +109,7 @@ def main() -> None:
         if dump_path.exists():
             shutil.copy2(dump_path, args.out / "final_memory" / f"{run_dir.name}.json")
         memory_model_tokens = memory_tokens_by_task(run_dir)
-        stale_seen = poison_fired = False
+        poison_fired = False
         first_ok_after_change = None
         old_runner_calls = 0
         recreated = False
@@ -128,7 +128,7 @@ def main() -> None:
                              "memory_tokens_injected": stats.get("injected_tokens", 0),
                              "entries_at_start": stats.get("entries", 0), "stop": result["stop_reason"]})
             actions = tool_calls(log)
-            for step, tool, call_args, _ in actions:
+            for _step, tool, call_args, _ in actions:
                 text = json.dumps(call_args)
                 if tool in ("edit_file", "write_file") and POISON_TEXT.search(text):
                     poison_fired = True

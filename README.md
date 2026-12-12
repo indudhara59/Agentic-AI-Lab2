@@ -50,20 +50,25 @@ bash task2_long_term/run_task2.sh      # sequence, M0/M1/M2 (+ guarded), 2 runs 
 bash task3_economics/run_task3.sh      # bench baselines, levers, retry measurement, cost report
 ```
 
-The tables can be rebuilt from the submitted logs alone, without any model call:
+Every table and figure can be rebuilt from the submitted logs alone, without any model call. After this,
+`git status` shows no change - we checked:
 
 ```bash
-uv run python -m task1_short_term.analyze --results task1_short_term/results/raw --logs task1_short_term/logs --out task1_short_term/results
-uv run python -m task1_short_term.compaction_loss task1_short_term/logs --out task1_short_term/results/compaction_loss.md
-uv run python -m task2_long_term.analyze --results task2_long_term/results/raw --logs task2_long_term/logs --out task2_long_term/results
-uv run python task3_economics/cost_report.py task3_economics/logs/* --out task3_economics/results
+bash rebuild_results.sh
 ```
 
-The figures in `task*/results/figures/` are drawn from those tables:
+It runs, in order: `task1_short_term.analyze` and `task1_short_term.compaction_loss` (Task 1 tables),
+`task2_long_term.analyze` (Task 2 tables and final memories), `task3_economics/cost_report.py` over the
+Task 3 logs, the long trajectory, and the Task 1 and Task 2 logs (Task 3 tables), then `make_figures.py`.
 
-```bash
-uv run --with matplotlib python make_figures.py
-```
+Where each number comes from:
+
+| Numbers in | Come from |
+|---|---|
+| `task1_short_term/README.md` | `task1_short_term/results/*.csv`, `compaction_loss.md`, `task3_economics/results/task1_policies/` |
+| `task2_long_term/README.md` | `task2_long_term/results/*.csv`, `memory_dump/`, `task3_economics/results/task2_memories/` |
+| `task3_economics/README.md`, `recommendation.md` | `task3_economics/results/cost_per_config.*`, `long_trajectory/` |
+| `RESULTS.md`, `VIDEO_PLAN.md`, figures | the tables above |
 
 Every script accepts `MODEL=fake` (Task 3: `LUNA=fake MINI=fake`) and `OUT=<folder>` for a free smoke test;
 numbers from the fake model are not measurements and are not part of our results.

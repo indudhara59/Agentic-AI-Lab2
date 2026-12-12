@@ -20,8 +20,8 @@ success (0.81 pass@1) and the lowest total cost per success.
 ## Why, in terms of the bill
 
 - **Human review and rework dominate.** With the shared estimates (10 min per reviewed attempt and per
-  failed task at $60/h) a reviewed task costs $10; the baseline's calls cost $0.0015 per task, 4 orders of
-  magnitude less. One lost success costs as much as several thousand tasks' worth of calls, so we optimise
+  failed task at $60/h) a reviewed task costs $10; the baseline's calls cost $0.0015 per task, about
+  6,700 times less. One lost success costs as much as several thousand tasks' worth of calls, so we optimise
   success first and tokens second. That rules out the cascade and the cheaper model here.
 - **The cheaper model is not cheaper per task.** gpt-4o-mini needs 1.6× the steps of luna and is not
   cheaper per token, so it costs more per bench task even before its failures.

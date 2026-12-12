@@ -299,7 +299,7 @@ def task3():
              ("retries (term 3, measured)", float(r["term3_retry_cost_in_term1"]) / n, YELLOW),
              ("human review + rework (term 4, estimated)", float(r["term4_human_cost"]) / n, ORANGE)]
     fig, ax = plt.subplots(figsize=(8.5, 3.4))
-    for i, (label, v, color) in enumerate(terms):
+    for i, (_label, v, color) in enumerate(terms):
         ax.barh(i, max(v, 1e-5), height=0.5, color=color)
         ax.text(max(v, 1e-5) * 1.3, i, f"${v:,.4f}" if v < 1 else f"${v:,.2f}", va="center", fontsize=10,
                 color=TEXT)

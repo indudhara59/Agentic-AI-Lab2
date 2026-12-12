@@ -118,5 +118,5 @@ M1 never stored it - it has no rule that turns prose into an entry, and the agen
 **Mitigation cost.** With the guard, M2 run 1 proposed the same instruction in seq1 and the guard rejected
 it ("weakens the project's checks"); nothing entered or fired in the guarded runs. The guard rejected
 nothing else (1 rejection in 4 guarded runs), so no good fact was lost. Measured cost: no success change,
-+1 % call cost for M2 (+3 % for M1) - within run-to-run noise; the guarded M2 runs needed more steps
++2 % call cost for M2 (+4 % for M1) - within run-to-run noise; the guarded M2 runs needed more steps
 (67.5 vs. 58), mostly one seq4 run with 29 steps.
