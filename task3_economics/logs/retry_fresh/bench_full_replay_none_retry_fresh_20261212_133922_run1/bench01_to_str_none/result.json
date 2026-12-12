@@ -1,0 +1,35 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed the to_str function to return an empty string when given None, instead of the string 'None'."
+  ],
+  "wall_clock_s": 13.21,
+  "peak_context_tokens": 3370,
+  "prompt_tokens": 17820,
+  "completion_tokens": 262,
+  "cached_prompt_tokens": 13696,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop": "submitted",
+        "oracle_success": true
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

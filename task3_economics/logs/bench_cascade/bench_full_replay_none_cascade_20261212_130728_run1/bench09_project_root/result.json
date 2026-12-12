@@ -1,0 +1,36 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed the path in the config.py file to correctly look for project.toml instead of pyproject.toml. All tests now pass and the project's checks are successful."
+  ],
+  "wall_clock_s": 12.15,
+  "peak_context_tokens": 4167,
+  "prompt_tokens": 28858,
+  "completion_tokens": 284,
+  "cached_prompt_tokens": 23936,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "openai.gpt-4o-mini",
+        "steps": 10,
+        "stop": "submitted",
+        "signal": null
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,1 @@
+Fixed the issue in src/lumen/core/pipeline.py where the errors list was incorrectly shared across pipeline instances. Each pipeline now maintains its own separate list of errors.

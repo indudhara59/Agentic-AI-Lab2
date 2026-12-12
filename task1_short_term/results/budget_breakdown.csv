@@ -1,0 +1,9 @@
+policy,trajectory,position,call,type,system_prompt,tool_schemas,task,memory,notes,summary,observations,history,total
+full_replay,explore_full_replay_none_react_20261212_125211_run3/explore_unused_stages,start,step1,call,133,867,63,0,0,0,0,0,1063
+full_replay,explore_full_replay_none_react_20261212_125211_run3/explore_unused_stages,end,step9,refused,133,867,63,0,0,0,8355,237,9655
+p1_sliding_window,explore_p1_sliding_window_none_react_20261212_125558_run3/explore_unused_stages,start,step1,call,133,867,63,0,0,0,0,0,1063
+p1_sliding_window,explore_p1_sliding_window_none_react_20261212_125558_run3/explore_unused_stages,end,step30,call,133,867,63,0,0,38,3977,72,5150
+p2_observation_shaping,explore_p2_observation_shaping_none_react_20261212_130356_run2/explore_unused_stages,start,step1,call,133,867,63,0,0,0,0,0,1063
+p2_observation_shaping,explore_p2_observation_shaping_none_react_20261212_130356_run2/explore_unused_stages,end,step30,call,133,867,63,0,0,0,5836,850,7749
+p3_compaction,explore_p3_compaction_none_react_20261212_131623_run3/explore_wrong_docstrings,start,step1,call,133,867,72,0,0,56,0,0,1128
+p3_compaction,explore_p3_compaction_none_react_20261212_131623_run3/explore_wrong_docstrings,end,step30,call,133,867,72,0,0,458,1682,82,3294

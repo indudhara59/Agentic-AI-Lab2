@@ -1,0 +1,72 @@
+{
+  "task_id": "explore_unused_stages",
+  "steps": 20,
+  "stop_reason": "submitted",
+  "submitted": [
+    "clip_min_amount",
+    "default_alt_count",
+    "drop_field_weight",
+    "filter_eq_weight",
+    "filter_gt_score",
+    "filter_gt_value",
+    "filter_gt_weight",
+    "offset_count",
+    "offset_score",
+    "offset_value",
+    "offset_weight",
+    "round_to_weight",
+    "scale_price",
+    "scale_weight",
+    "tag_price",
+    "tag_value",
+    "to_text_amount",
+    "to_text_weight"
+  ],
+  "wall_clock_s": 102.19,
+  "peak_context_tokens": 7655,
+  "prompt_tokens": 105517,
+  "completion_tokens": 3824,
+  "cached_prompt_tokens": 66915,
+  "calls": 20,
+  "cache_hits": 0,
+  "tool_calls": 31,
+  "tool_errors": 3,
+  "policy_stats": {
+    "policy": "p2_observation_shaping",
+    "recent_steps": 1,
+    "message_tokens_raw": 253888,
+    "message_tokens_sent": 90067,
+    "stubbed_results": 2,
+    "deduplicated_reads": 4
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.333,
+    "recall": 0.5,
+    "f1": 0.4,
+    "expected_count": 12,
+    "submitted_count": 18,
+    "missing": [
+      "default_fill_weight",
+      "filter_eq_score",
+      "round_to_value",
+      "scale_alt_weight",
+      "tag_amount",
+      "to_text_count"
+    ],
+    "extra": [
+      "drop_field_weight",
+      "filter_gt_value",
+      "filter_gt_weight",
+      "offset_count",
+      "offset_score",
+      "offset_value",
+      "round_to_weight",
+      "scale_weight",
+      "tag_price",
+      "tag_value"
+    ]
+  },
+  "success": false
+}

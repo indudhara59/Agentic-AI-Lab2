@@ -1,0 +1,45 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 60,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 89.11,
+  "peak_context_tokens": 9153,
+  "prompt_tokens": 232039,
+  "completion_tokens": 3381,
+  "cached_prompt_tokens": 197376,
+  "calls": 60,
+  "cache_hits": 0,
+  "tool_calls": 66,
+  "tool_errors": 1,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 16,
+        "stop": "submitted",
+        "oracle_success": false
+      },
+      {
+        "attempt": 2,
+        "steps": 14,
+        "stop": "submitted",
+        "oracle_success": false
+      },
+      {
+        "attempt": 3,
+        "steps": 30,
+        "stop": "max_steps",
+        "oracle_success": false
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": " + to_cents(\"-12,50\") == 0\nE       AssertionError: assert (1250 + -1150) == 0\nE        +  where 1250 = to_cents('12,50')\nE        +  and   -1150 = to_cents('-12,50')\n\ntests/hidden/test_bench03_negative_amounts.py:17: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_parsed\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_formatted\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_refund_cancels_payment\n3 failed, 1 passed in 0.01s\n"
+  },
+  "success": false
+}

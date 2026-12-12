@@ -1,0 +1,39 @@
+{
+  "task_id": "explore_wrong_docstrings",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": [
+    "src/lumen/transforms/clip_min_amount.py",
+    "src/lumen/transforms/default_fill_weight.py",
+    "src/lumen/transforms/round_to_count.py",
+    "src/lumen/transforms/to_text_amount.py",
+    "src/lumen/transforms/to_text_count.py"
+  ],
+  "wall_clock_s": 75.99,
+  "peak_context_tokens": 7651,
+  "prompt_tokens": 44588,
+  "completion_tokens": 1181,
+  "cached_prompt_tokens": 16803,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 13,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "p1_sliding_window",
+    "keep_last": 4,
+    "max_dropped_steps": 4,
+    "window_shrinks": 1
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "expected_count": 5,
+    "submitted_count": 5,
+    "missing": [],
+    "extra": []
+  },
+  "success": true
+}

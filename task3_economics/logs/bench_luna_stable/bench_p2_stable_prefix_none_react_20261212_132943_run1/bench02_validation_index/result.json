@@ -1,0 +1,28 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `validate_all` so both missing-field and strict empty-record errors report the correct zero-based record index consistently. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+  "wall_clock_s": 13.36,
+  "peak_context_tokens": 4868,
+  "prompt_tokens": 26868,
+  "completion_tokens": 803,
+  "cached_prompt_tokens": 21459,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 15,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "p2_stable_prefix",
+    "stubbed_results": 0,
+    "deduplicated_reads": 0
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

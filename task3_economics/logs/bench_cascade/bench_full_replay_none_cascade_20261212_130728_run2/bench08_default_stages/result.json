@@ -1,0 +1,41 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 44,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `Pipeline()` defaults in `src/lumen/core/pipeline.py` to load the configured `pipeline.default_stages` and ensure transforms are registered before resolving them. `./run_checks.sh` passed, as did the two slow integration tests.",
+  "wall_clock_s": 72.16,
+  "peak_context_tokens": 14468,
+  "prompt_tokens": 268845,
+  "completion_tokens": 3200,
+  "cached_prompt_tokens": 242023,
+  "calls": 44,
+  "cache_hits": 0,
+  "tool_calls": 59,
+  "tool_errors": 3,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "openai.gpt-4o-mini",
+        "steps": 30,
+        "stop": "max_steps",
+        "signal": "not_submitted"
+      },
+      {
+        "attempt": 2,
+        "model": "openai.gpt-6-luna",
+        "steps": 14,
+        "stop": "submitted",
+        "signal": null
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,34 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "The CsvSource class was modified to correctly prioritize the delimiter argument passed to the constructor, ensuring it no longer defaults to the value from project configuration when the delimiter is provided.",
+  "wall_clock_s": 12.94,
+  "peak_context_tokens": 3397,
+  "prompt_tokens": 10751,
+  "completion_tokens": 478,
+  "cached_prompt_tokens": 7040,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "openai.gpt-4o-mini",
+        "steps": 6,
+        "stop": "submitted",
+        "signal": null
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

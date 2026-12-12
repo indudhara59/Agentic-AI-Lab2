@@ -1,0 +1,35 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed the deprecated decorator to return the result of the wrapped function, resolving the issue where transforms were returning None."
+  ],
+  "wall_clock_s": 9.9,
+  "peak_context_tokens": 6254,
+  "prompt_tokens": 30546,
+  "completion_tokens": 195,
+  "cached_prompt_tokens": 23552,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 8,
+        "stop": "submitted",
+        "oracle_success": true
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

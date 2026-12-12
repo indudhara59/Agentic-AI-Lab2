@@ -16,7 +16,7 @@ MEMORIES="${MEMORIES:-none m1_memory_file m2_memory_store m1_memory_file_guarded
 
 for memory in $MEMORIES; do
   uv run python -m mini_agent.runner sequence --memory "$memory" --runs "$RUNS" --cache-mode off \
-    --extra-modules task2_long_term/memory.py "${MODEL_ARGS[@]}" \
+    --extra-modules task2_long_term/memory.py ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} \
     --run-dir "$OUT/logs" --out "$OUT/results/raw/sequence_${memory}.json"
 done
 

@@ -15,7 +15,7 @@ POLICIES="${POLICIES:-full_replay p1_sliding_window p2_observation_shaping p3_co
 
 for policy in $POLICIES; do
   uv run python -m mini_agent.runner explore --policy "$policy" --runs "$RUNS" --cache-mode off \
-    --extra-modules task1_short_term/policies.py "${MODEL_ARGS[@]}" \
+    --extra-modules task1_short_term/policies.py ${MODEL_ARGS[@]+"${MODEL_ARGS[@]}"} \
     --run-dir "$OUT/logs" --out "$OUT/results/raw/explore_${policy}.json"
 done
 

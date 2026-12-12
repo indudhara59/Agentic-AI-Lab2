@@ -1,34 +1,46 @@
 # Recommendation: which configuration we would run in production
 
-_Draft structure. Every number below must be copied from `results/cost_per_config.md` after the measured
-runs; nothing here is a measurement yet._
-
-## Baseline
-
-`openai.gpt-6-luna`, ReAct, full replay, on the 10 bench tasks: success rate __, call cost per successful
-task $__, total cost per successful task (with review and rework) $__, mean latency __ s
-(runs: __).
+All numbers from `results/cost_per_config.md` (cache off, 12 Dec 2026, 2 runs × 10 bench tasks per
+configuration unless stated).
 
 ## Recommended configuration
 
-_Name the configuration (model / loop / context policy)._ Compared with the baseline it saves __ % of the call
-cost per successful task (and __ % of the total cost) at a success rate of __ (baseline __).
+**`openai.gpt-6-luna`, ReAct, full replay with provider prefix caching - the baseline - and the
+cache-stable observation shaping (`p2_stable_prefix`) for tasks whose context grows past the window.**
+On bench it solved 20/20 at $0.0015 call cost per successful task (cache hit 79 %, 16 s per task); the
+total including the estimated human review is $10.00 per successful task. No lever we measured beats it on
+bench: the stable-prefix policy costs the same ($0.0015, 20/20), the gpt-4o-mini → luna cascade costs 5×
+more per success at 65 % success, gpt-4o-mini alone 4× more at 55 %.
 
-Why: _which lever moved which component of the bill (see the component columns), and why the others did
-not (e.g. whether the gpt-4o-mini → luna cascade saves anything, given that gpt-4o-mini costs more per bench
-task than luna)._
+For long, exploratory tasks the context has to be curated, and then the curation must keep the prompt
+prefix stable: on explore, `p2_stable_prefix` cut the call cost by 32 % against the Task 1 P2 policy
+(cache hit 15 % → 41 %) at equal success; among the Task 1 policies the sliding window had the best
+success (0.81 pass@1) and the lowest total cost per success.
 
-## What dominates the bill
+## Why, in terms of the bill
 
-_The four terms: call cost vs. infrastructure vs. human review and rework. With the shared estimates
-(10 min review per attempt at $60/h) one reviewed task costs $10, several orders of magnitude more than the
-model calls, so a lever that loses one success costs more than it saves in tokens._
+- **Human review and rework dominate.** With the shared estimates (10 min per reviewed attempt and per
+  failed task at $60/h) a reviewed task costs $10; the baseline's calls cost $0.0015 per task, 4 orders of
+  magnitude less. One lost success costs as much as several thousand tasks' worth of calls, so we optimise
+  success first and tokens second. That rules out the cascade and the cheaper model here.
+- **The cheaper model is not cheaper per task.** gpt-4o-mini needs 1.6× the steps of luna and is not
+  cheaper per token, so it costs more per bench task even before its failures.
+- **Caching is the token lever that works**, and only when the policy does not rewrite the prefix.
+- **Retries do not buy much** (gpt-4o-mini, 1 run): same-context retries recovered 0 of 2 failing tasks,
+  fresh retries 1 of 5, and 57-86 % of their call cost went to attempts that were thrown away. If a retry
+  is needed, a fresh one is more likely to change the outcome.
 
 ## Limits of our measurement
 
-- number of runs per configuration (__) and the spread between runs; differences of one task are noise
-- the bench has 10 tasks, six of them issue-only; a cascade signal based on the project's tests cannot fire there
-- terms 2 and 4 are estimates from `pricing.json`, not measurements; the review assumption (only the final
-  output of every task is reviewed) drives the total
-- component split uses local token estimates scaled to the billed prompt tokens
-- the least trustworthy number: _name it and say why_
+- 2 runs per bench configuration, 1 run for the retry loops, 3 runs for Task 1 and 2 for Task 2. The
+  retry loops' first attempts differ by 3 tasks out of 10 for the same model, so differences of 1-3 tasks
+  are within the run-to-run spread.
+- Bench has 10 tasks, 6 of them issue-only; on these the cascade's signals (tests fail, no change, no check
+  after the edit) cannot see a wrong fix, which is why it fails - a cascade with a better signal (e.g. a
+  reviewer model) was not measured.
+- Terms 2 and 4 are estimates from `pricing.json`, not measurements. The review assumption (only the final
+  output of every task is reviewed) drives the total; with `--review-every-attempt` the retry and cascade
+  configurations get more expensive still.
+- The component split uses local token estimates scaled to the billed prompt tokens.
+- **Least trustworthy number:** the retry comparison (8/10 vs. 6/10). It rests on one run each and is
+  dominated by the first attempt's luck, not by the retry strategy.

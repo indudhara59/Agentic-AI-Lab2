@@ -1,0 +1,28 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed pipeline error leakage by initializing `errors` on each `Pipeline` instance instead of sharing a mutable class-level list. Project checks pass: 90 passed, 2 deselected; lint clean.",
+  "wall_clock_s": 10.07,
+  "peak_context_tokens": 4193,
+  "prompt_tokens": 18671,
+  "completion_tokens": 524,
+  "cached_prompt_tokens": 14055,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "p2_stable_prefix",
+    "stubbed_results": 0,
+    "deduplicated_reads": 0
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

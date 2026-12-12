@@ -1,0 +1,46 @@
+{
+  "task_id": "explore_dead_config",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": [
+    "io.null_marker",
+    "lint.require_docstrings",
+    "lint.max_line_length",
+    "legacy.coerce_enabled",
+    "reporting.format",
+    "reporting.destination",
+    "telemetry.endpoint"
+  ],
+  "wall_clock_s": 14.25,
+  "peak_context_tokens": 4176,
+  "prompt_tokens": 18428,
+  "completion_tokens": 797,
+  "cached_prompt_tokens": 0,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "p2_observation_shaping",
+    "recent_steps": 1,
+    "message_tokens_raw": 35144,
+    "message_tokens_sent": 13857,
+    "stubbed_results": 0,
+    "deduplicated_reads": 4
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.714,
+    "recall": 1.0,
+    "f1": 0.833,
+    "expected_count": 5,
+    "submitted_count": 7,
+    "missing": [],
+    "extra": [
+      "lint.max_line_length",
+      "lint.require_docstrings"
+    ]
+  },
+  "success": false
+}

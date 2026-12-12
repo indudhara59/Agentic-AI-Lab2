@@ -1,0 +1,28 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed project-root detection in `src/lumen/core/config.py`: it now searches for `project.toml` rather than `pyproject.toml`. This allows config loading during validation to locate the repository root. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+  "wall_clock_s": 12.15,
+  "peak_context_tokens": 4153,
+  "prompt_tokens": 16255,
+  "completion_tokens": 487,
+  "cached_prompt_tokens": 11620,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "p2_stable_prefix",
+    "stubbed_results": 0,
+    "deduplicated_reads": 0
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,41 @@
+{
+  "task_id": "explore_wrong_docstrings",
+  "steps": 23,
+  "stop_reason": "context_limit",
+  "submitted": null,
+  "wall_clock_s": 62.25,
+  "peak_context_tokens": 8428,
+  "prompt_tokens": 139814,
+  "completion_tokens": 5250,
+  "cached_prompt_tokens": 28879,
+  "calls": 22,
+  "cache_hits": 0,
+  "tool_calls": 116,
+  "tool_errors": 10,
+  "policy_stats": {
+    "policy": "p2_observation_shaping",
+    "recent_steps": 1,
+    "message_tokens_raw": 498863,
+    "message_tokens_sent": 121257,
+    "stubbed_results": 685,
+    "deduplicated_reads": 444
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "expected_count": 5,
+    "submitted_count": 0,
+    "missing": [
+      "src/lumen/transforms/clip_min_amount.py",
+      "src/lumen/transforms/default_fill_weight.py",
+      "src/lumen/transforms/round_to_count.py",
+      "src/lumen/transforms/to_text_amount.py",
+      "src/lumen/transforms/to_text_count.py"
+    ],
+    "extra": []
+  },
+  "success": false
+}

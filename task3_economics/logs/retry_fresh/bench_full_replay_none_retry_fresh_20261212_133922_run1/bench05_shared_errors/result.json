@@ -1,0 +1,45 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 58,
+  "stop_reason": "token_budget",
+  "submitted": null,
+  "wall_clock_s": 99.07,
+  "peak_context_tokens": 21084,
+  "prompt_tokens": 404577,
+  "completion_tokens": 2640,
+  "cached_prompt_tokens": 359680,
+  "calls": 57,
+  "cache_hits": 0,
+  "tool_calls": 57,
+  "tool_errors": 1,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 9,
+        "stop": "submitted",
+        "oracle_success": false
+      },
+      {
+        "attempt": 2,
+        "steps": 30,
+        "stop": "max_steps",
+        "oracle_success": false
+      },
+      {
+        "attempt": 3,
+        "steps": 19,
+        "stop": "token_budget",
+        "oracle_success": false
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "init__.py:3: in <module>\n    from lumen.core.pipeline import Pipeline\nE     File \"/Users/indudhara/Documents/3rd Semester/Agentic AI/Agentic-AI-Lab2/task3_economics/logs/retry_fresh/bench_full_replay_none_retry_fresh_20261212_133922_run1/workspace_bench05_shared_errors/src/lumen/core/pipeline.py\", line 14\nE       self.errors = []\nE   IndentationError: unexpected indent\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench05_shared_errors.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.05s\n"
+  },
+  "success": false
+}

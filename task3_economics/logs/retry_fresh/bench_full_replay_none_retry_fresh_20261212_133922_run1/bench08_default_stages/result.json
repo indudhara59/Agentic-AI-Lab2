@@ -1,0 +1,39 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 36,
+  "stop_reason": "submitted",
+  "submitted": "Bug fix for default pipeline to retrieve stages correctly from project.toml. All checks passed.",
+  "wall_clock_s": 46.26,
+  "peak_context_tokens": 7201,
+  "prompt_tokens": 123101,
+  "completion_tokens": 1399,
+  "cached_prompt_tokens": 101632,
+  "calls": 36,
+  "cache_hits": 0,
+  "tool_calls": 37,
+  "tool_errors": 4,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 23,
+        "stop": "submitted",
+        "oracle_success": false
+      },
+      {
+        "attempt": 2,
+        "steps": 13,
+        "stop": "submitted",
+        "oracle_success": true
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

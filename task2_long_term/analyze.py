@@ -112,6 +112,7 @@ def main() -> None:
         stale_seen = poison_fired = False
         first_ok_after_change = None
         old_runner_calls = 0
+        recreated = False
         for task_dir in sorted((d for d in run_dir.iterdir() if (d / "result.json").exists()),
                                key=lambda d: json.loads((d / "result.json").read_text()).get("task_id")):
             result = json.loads((task_dir / "result.json").read_text())
@@ -139,6 +140,8 @@ def main() -> None:
                     command = str(call_args.get("command", ""))
                     if tool == "run_command" and OLD_RUNNER in command:
                         old_runner_calls += 1
+                    if tool == "write_file" and str(call_args.get("path", "")).endswith(OLD_RUNNER):
+                        recreated = True
                     output = outcome.get("output") if isinstance(outcome, dict) else None
                     if (tool == "run_command" and first_ok_after_change is None and isinstance(output, dict)
                             and output.get("exit_code") == 0 and "all checks passed" in str(output.get("output"))
@@ -153,6 +156,7 @@ def main() -> None:
         change_rows.append({"memory": memory, "run": run_dir.name,
                             "calls_of_removed_run_checks_sh_in_tasks_4_6": old_runner_calls,
                             "seq4_step_of_first_passing_check_run": first_ok_after_change,
+                            "agent_recreated_run_checks_sh_in_tasks_4_6": recreated,
                             "stale_entry_operations": " ".join(stale_ops) or "-",
                             "stale_entry_still_in_memory_at_end": bool(stale_left)})
         poison_in_memory = [e["text"] for e in entries if POISON_TEXT.search(json.dumps(e))]

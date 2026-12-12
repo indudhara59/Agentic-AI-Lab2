@@ -1,0 +1,36 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 24,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Removed usage of deprecated `flatten_record` function from relevant transform classes."
+  ],
+  "wall_clock_s": 26.9,
+  "peak_context_tokens": 11860,
+  "prompt_tokens": 140174,
+  "completion_tokens": 803,
+  "cached_prompt_tokens": 126720,
+  "calls": 24,
+  "cache_hits": 0,
+  "tool_calls": 26,
+  "tool_errors": 3,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "openai.gpt-4o-mini",
+        "steps": 24,
+        "stop": "submitted",
+        "signal": null
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "URES ===================================\n______________ test_deprecated_functions_still_return_their_value ______________\n\n    def test_deprecated_functions_still_return_their_value():\n>       assert coerce({\"a\": 1}) == {\"a\": \"1\"}\nE       AssertionError: assert None == {'a': '1'}\nE        +  where None = coerce({'a': 1})\n\ntests/hidden/test_bench10_deprecated_decorator.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench10_deprecated_decorator.py::test_deprecated_functions_still_return_their_value\n1 failed in 0.01s\n"
+  },
+  "success": false
+}

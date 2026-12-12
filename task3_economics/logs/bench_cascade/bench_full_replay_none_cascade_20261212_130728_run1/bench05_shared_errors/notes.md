@@ -1,0 +1,1 @@
+Fixed shared errors reporting issue in pipeline. Updated error list initialization comment in src/lumen/core/pipeline.py. Verified that all tests pass.

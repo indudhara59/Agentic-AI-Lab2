@@ -34,7 +34,7 @@ uv sync
 cp .env.example .env        # put your own UPB AI Gateway key into .env (never commit it)
 uv run python -m mini_agent.runner sequence --model fake --limit 1      # free check
 uv run python -m mini_agent.runner sequence --limit 1                   # gateway check (~$0.002)
-uv run pytest task1_short_term task2_long_term task3_economics -q       # tests of our code (no gateway)
+uv run pytest task1_short_term/test_policies.py task2_long_term/test_memory.py task3_economics/test_levers.py -q      # tests of our code (no gateway)
 ```
 
 ## Reproducing every number

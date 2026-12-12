@@ -1,0 +1,36 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed the issue by modifying the error handling in the Pipeline class to append errors only if the exception indicates failure."
+  ],
+  "wall_clock_s": 9.95,
+  "peak_context_tokens": 3534,
+  "prompt_tokens": 16660,
+  "completion_tokens": 201,
+  "cached_prompt_tokens": 12416,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "model": "openai.gpt-4o-mini",
+        "steps": 7,
+        "stop": "submitted",
+        "signal": null
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "LumenError as exc:\n                if self.fail_fast:\n                    raise\n>               if not exc.success: self.errors.append(f\"{type(stage).__name__}: {exc}\")\n                       ^^^^^^^^^^^\nE               AttributeError: 'LumenError' object has no attribute 'success'\n\nsrc/lumen/core/pipeline.py:32: AttributeError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.01s\n"
+  },
+  "success": false
+}

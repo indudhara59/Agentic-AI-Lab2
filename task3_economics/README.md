@@ -61,3 +61,52 @@ Each attempt gets the full 30-step budget.
 cache hit rate, the four terms), `results/cost_per_trajectory.csv`, `results/long_trajectory/trajectory_*.csv`
 (per-call breakdown of one long trajectory: which component grew, and when), `results/task1_policies/`,
 `results/task2_memories/`, `logs/<configuration>/` (the runs).
+
+## Results (cache off, 12 Dec 2026; bench configurations 2 runs × 10 tasks, retry loops 1 run × 10 tasks)
+
+From `results/cost_per_config.md`. Call cost = term 1 (pricing.json, cached rate included); the gateway's
+own `cost_usd` agrees within 1-2 % (`billed_cost_gateway`). Total = all four terms.
+
+| Configuration | solved | call cost | call cost / success | cache hit | latency / task | total / success |
+|---|---|---|---|---|---|---|
+| bench, luna, ReAct, full replay (**baseline**) | 20/20 | $0.0296 | **$0.0015** | 79 % | 16.1 s | **$10.00** |
+| bench, luna, `p2_stable_prefix` | 20/20 | $0.0310 | $0.0015 | 75 % | 14.6 s | $10.00 |
+| bench, gpt-4o-mini, ReAct | 11/20 | $0.0693 | $0.0063 | 83 % | 29.1 s | $26.37 |
+| bench, cascade mini → luna | 13/20 | $0.1025 | $0.0079 | 87 % | 30.8 s | $20.78 |
+| explore, P2 reshaping every call (Task 1) | 8/14 | $0.1047 | $0.0131 | 15 % | 29.3 s | $25.02 |
+| explore, `p2_stable_prefix` | 9/14 | $0.0714 | $0.0079 | 41 % | 20.7 s | $21.12 |
+| bench, mini, retry in the same context (≤3) | 8/10 | $0.0823 | $0.0103 | 91 % | 27.0 s | $15.01 |
+| bench, mini, fresh retries (≤3, pass@3) | 6/10 | $0.1269 | $0.0212 | 86 % | 55.5 s | $23.36 |
+
+**Lever 1, prefix caching.** On explore, shaping each observation once instead of reshaping old steps on
+every call raises the cache hit rate from 15 % to 41 % and cuts the call cost by 32 % (per successful task
+by 39 %) at equal success (9 vs. 8 of 14). On bench it changes nothing: full replay never rewrites its
+prefix, so it is already cached at 79 %; the shaping there only shrinks observations that are already small.
+
+**Lever 2, cascade.** It does not pay off. gpt-4o-mini is *more* expensive per bench task than luna
+($0.0035 vs. $0.0015 per task: 1.6× the steps (11.4 vs. 7.2), and per token it is not cheaper), and it fails 9 of 20
+tasks. The cascade escalated 4 times (bench03 once, bench08 twice, bench10 once) and all 4 escalations
+then succeeded with luna, but the 7 remaining failures were wrong fixes on issue-only tasks that mini
+submitted with passing project tests, a change in `src/` and a check run after the edit - none of the
+signals the agent can see fires there. Result: 5× the baseline's call cost per success, 65 % success.
+
+**Lever 3, Tasks 1 and 2 priced** (`results/task1_policies/`, `results/task2_memories/`). Context
+curation on explore: P1 $0.0646, P3 $0.1007, P2 $0.1200 for 21 questions, against P0 $0.0223 - curation
+makes the calls more expensive (longer runs) but turns context-limit failures into successes, which lowers
+the *total* cost per success (P1 $14.71 vs. P0 $22.31). Memory on sequence: M1 -5 % call cost against
+no memory, M2 +16 % (memory-model calls), same success.
+
+**Retry measurement** (gpt-4o-mini, oracle = hidden check). Same-context retries: 14 attempts for 10
+tasks, 8 solved, all on the first attempt, the 6 extra attempts recovered nothing; $0.047 of $0.082
+(57 %) was spent on attempts that did not produce the result. Fresh retries: 19 attempts, 6 solved, one
+of them (bench08) by the second attempt; $0.109 of $0.127 (86 %) was spent on non-final attempts.
+The first attempts of the two loops differ a lot (8/10 vs. 5/10 solved), which is the model's run-to-run
+spread, not the retry strategy: with 1 run each, the only robust result is that retries rarely rescue a
+failed task here and roughly double the bill of the tasks they are tried on.
+
+**Long trajectory** (`results/long_trajectory/`, explore with P2, 24 calls): the replayed history grows
+from 0 to about 6,400 tokens per call while the fixed part (system prompt, task, tool schemas) stays around
+1,060; from step 9 on the history is the largest component of each call.
+
+**What dominates the bill:** the estimated human term. One reviewed task costs $10 (10 min at $60/h), the
+baseline's model calls $0.0015 per task, infrastructure $0.0007 per task.

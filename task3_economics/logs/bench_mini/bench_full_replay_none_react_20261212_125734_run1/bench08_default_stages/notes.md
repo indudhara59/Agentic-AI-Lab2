@@ -1,0 +1,1 @@
+The issue is that no default stages are registered in the _STAGES dictionary. The Pipeline class relies on the configuration from project.toml to get these stages, but since there is no indication of any stages defined in project.toml or registered in the code, the pipeline defaults to returning records unchanged.

@@ -1,0 +1,28 @@
+{
+  "task_id": "bench03_negative_amounts",
+  "steps": 5,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents` to apply the negative sign to the complete amount, including fractional cents, and fixed `format_cents` to format negative values using their absolute magnitude. Project checks pass: 90 passed, 2 deselected; lint reports 0 problems.",
+  "wall_clock_s": 13.95,
+  "peak_context_tokens": 4583,
+  "prompt_tokens": 13231,
+  "completion_tokens": 1011,
+  "cached_prompt_tokens": 8193,
+  "calls": 5,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "policy": "p2_stable_prefix",
+    "stubbed_results": 0,
+    "deduplicated_reads": 0
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}
