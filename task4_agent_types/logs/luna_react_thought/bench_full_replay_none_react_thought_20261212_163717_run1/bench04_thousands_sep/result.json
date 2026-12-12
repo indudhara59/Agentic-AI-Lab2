@@ -1,0 +1,30 @@
+{
+  "task_id": "bench04_thousands_sep",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `to_cents()` in `src/lumen/util/money.py`: it now treats the rightmost comma or period as the decimal separator, so `1.234,56 EUR` is parsed as 123456 cents rather than about 1 euro. Project checks pass: 90 passed, 2 deselected; lint reports 0 problems.",
+  "wall_clock_s": 17.84,
+  "peak_context_tokens": 5090,
+  "prompt_tokens": 29060,
+  "completion_tokens": 1923,
+  "cached_prompt_tokens": 24294,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 1,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 10,
+      "with_thought": 10,
+      "thought_chars": 2042
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+  },
+  "success": true
+}

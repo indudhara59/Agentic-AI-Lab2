@@ -1,0 +1,30 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `parse_loose` in `src/lumen/util/dates.py` to pass the parsed month and day to `date()` in the correct order for DD.MM.YYYY input. Verification passed: `bash run_checks.sh` (90 passed, 2 deselected; lint clean).",
+  "wall_clock_s": 9.04,
+  "peak_context_tokens": 4251,
+  "prompt_tokens": 17927,
+  "completion_tokens": 594,
+  "cached_prompt_tokens": 14047,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 8,
+      "with_thought": 8,
+      "thought_chars": 1422
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

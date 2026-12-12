@@ -1,0 +1,41 @@
+config,run,task,feedback,attempts_used,evaluator_verdicts,attempt1_stop,attempt1_steps,success,solved_on_attempt,evaluator_accepted_wrong_fix,evaluator_never_passed_but_solved
+mini_plan_reflexion,run1,bench01_to_str_none,failing-test,1,passed,submitted,8,True,1,False,False
+mini_plan_reflexion,run1,bench02_validation_index,failing-test,1,passed,submitted,9,True,1,False,False
+mini_plan_reflexion,run1,bench03_negative_amounts,issue-only,1,passed,submitted,9,False,,True,False
+mini_plan_reflexion,run1,bench04_thousands_sep,issue-only,1,passed,submitted,5,False,,True,False
+mini_plan_reflexion,run1,bench05_shared_errors,issue-only,2,not_submitted passed,max_steps,10,False,,True,False
+mini_plan_reflexion,run1,bench06_csv_delimiter,issue-only,1,passed,submitted,6,True,1,False,False
+mini_plan_reflexion,run1,bench07_parse_loose,issue-only,1,passed,submitted,6,True,1,False,False
+mini_plan_reflexion,run1,bench08_default_stages,issue-only,1,passed,submitted,7,False,,True,False
+mini_plan_reflexion,run1,bench09_project_root,misleading,1,passed,submitted,6,True,1,False,False
+mini_plan_reflexion,run1,bench10_deprecated_decorator,misleading,1,passed,submitted,10,True,1,False,False
+mini_plan_reflexion,run2,bench01_to_str_none,failing-test,1,passed,submitted,8,True,1,False,False
+mini_plan_reflexion,run2,bench02_validation_index,failing-test,1,passed,submitted,9,True,1,False,False
+mini_plan_reflexion,run2,bench03_negative_amounts,issue-only,2,not_submitted passed,max_steps,10,False,,True,False
+mini_plan_reflexion,run2,bench04_thousands_sep,issue-only,2,not_submitted passed,max_steps,10,False,,True,False
+mini_plan_reflexion,run2,bench05_shared_errors,issue-only,1,passed,submitted,7,False,,True,False
+mini_plan_reflexion,run2,bench06_csv_delimiter,issue-only,1,passed,submitted,7,True,1,False,False
+mini_plan_reflexion,run2,bench07_parse_loose,issue-only,1,passed,submitted,6,True,1,False,False
+mini_plan_reflexion,run2,bench08_default_stages,issue-only,1,passed,submitted,6,True,1,False,False
+mini_plan_reflexion,run2,bench09_project_root,misleading,1,passed,submitted,7,True,1,False,False
+mini_plan_reflexion,run2,bench10_deprecated_decorator,misleading,1,passed,submitted,8,True,1,False,False
+mini_reflexion,run1,bench01_to_str_none,failing-test,1,passed,submitted,7,True,1,False,False
+mini_reflexion,run1,bench02_validation_index,failing-test,3,not_submitted not_submitted not_submitted,max_steps,10,False,,False,False
+mini_reflexion,run1,bench03_negative_amounts,issue-only,3,not_submitted not_submitted not_submitted,max_steps,10,False,,False,False
+mini_reflexion,run1,bench04_thousands_sep,issue-only,1,passed,submitted,7,False,,True,False
+mini_reflexion,run1,bench05_shared_errors,issue-only,3,not_submitted not_submitted not_submitted,max_steps,10,False,,False,False
+mini_reflexion,run1,bench06_csv_delimiter,issue-only,1,passed,submitted,5,True,1,False,False
+mini_reflexion,run1,bench07_parse_loose,issue-only,1,passed,submitted,5,True,1,False,False
+mini_reflexion,run1,bench08_default_stages,issue-only,1,passed,submitted,8,True,1,False,False
+mini_reflexion,run1,bench09_project_root,misleading,2,not_submitted passed,max_steps,10,True,2,False,False
+mini_reflexion,run1,bench10_deprecated_decorator,misleading,3,not_submitted not_submitted not_submitted,max_steps,10,False,,False,False
+mini_reflexion,run2,bench01_to_str_none,failing-test,1,passed,submitted,7,True,1,False,False
+mini_reflexion,run2,bench02_validation_index,failing-test,1,passed,submitted,9,True,1,False,False
+mini_reflexion,run2,bench03_negative_amounts,issue-only,3,not_submitted not_submitted passed,max_steps,10,False,,True,False
+mini_reflexion,run2,bench04_thousands_sep,issue-only,2,not_submitted passed,max_steps,10,False,,True,False
+mini_reflexion,run2,bench05_shared_errors,issue-only,3,not_submitted not_submitted passed,max_steps,10,False,,True,False
+mini_reflexion,run2,bench06_csv_delimiter,issue-only,1,passed,submitted,5,True,1,False,False
+mini_reflexion,run2,bench07_parse_loose,issue-only,1,passed,submitted,6,True,1,False,False
+mini_reflexion,run2,bench08_default_stages,issue-only,1,passed,submitted,9,False,,True,False
+mini_reflexion,run2,bench09_project_root,misleading,1,passed,submitted,10,True,1,False,False
+mini_reflexion,run2,bench10_deprecated_decorator,misleading,3,not_submitted not_submitted not_submitted,max_steps,10,False,,False,False

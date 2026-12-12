@@ -1,0 +1,31 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `CsvSource` to use the explicitly supplied delimiter, falling back to the configured delimiter only when `delimiter` is `None`. Project checks passed: 90 tests passed, 2 deselected, and lint reported 0 problems.",
+  "wall_clock_s": 9.9,
+  "peak_context_tokens": 5482,
+  "prompt_tokens": 21576,
+  "completion_tokens": 653,
+  "cached_prompt_tokens": 15617,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 12,
+      "with_thought": 0,
+      "thought_chars": 0
+    },
+    "deleted_reasoning_chars": 0
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+  },
+  "success": true
+}

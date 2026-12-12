@@ -1,0 +1,1 @@
+Fixed a bug in the CsvSource class where the delimiter argument was ignored. The delimiter argument now properly sets the delimiter when creating an instance of CsvSource. If None is provided, it falls back to the configuration value from project.toml.

@@ -1,0 +1,8 @@
+config,model,runs,trajectories,success_rate,success_per_run,tokens_per_task,steps_per_task,wall_clock_s_per_task,side_call_tokens_per_task,rate_limit_retries,call_cost,call_cost_per_successful_task,total_cost_per_successful_task,cache_hit_rate,stops
+luna_act_only,openai.gpt-6-luna,2,20,1,1.00 / 1.00,34685,7.5,13.6,0,0,0.03097,0.001548,10.0021,0.806,submitted=20
+luna_react_thought,openai.gpt-6-luna,2,20,1,1.00 / 1.00,32405,7.3,14.6,0,0,0.030571,0.001529,10.0021,0.8246,submitted=20
+mini_act_only,openai.gpt-4o-mini,2,20,0.6,0.60 / 0.60,48749,12.9,26.2,0,3,0.089451,0.007454,23.3426,0.8612,max_steps=3 submitted=17
+mini_plan_execute,openai.gpt-4o-mini,2,20,0.55,0.60 / 0.50,101952,13.6,42.7,2109,0,0.206905,0.01881,26.3857,0.8184,max_steps=3 submitted=16 token_budget=1
+mini_plan_reflexion,openai.gpt-4o-mini,2,20,0.65,0.60 / 0.70,32108,8.7,21.2,1493,0,0.075721,0.005825,20.7764,0.7111,submitted=20
+mini_react_thought,openai.gpt-4o-mini,2,20,0.5,0.50 / 0.50,78670,12.7,35.6,0,3,0.144842,0.014484,30.0174,0.9021,max_steps=3 submitted=17
+mini_reflexion,openai.gpt-4o-mini,2,20,0.5,0.50 / 0.50,58992,15.8,45.0,1313,4,0.125692,0.012569,30.0163,0.8057,max_steps=5 submitted=15

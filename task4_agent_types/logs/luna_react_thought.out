@@ -1,0 +1,38 @@
+  run 1/2 -> task4_agent_types/logs/luna_react_thought/bench_full_replay_none_react_thought_20261212_163717_run1
+    bench01_to_str_none          OK  steps=6   tokens=22654    peak_ctx=5389    stop=submitted
+    bench02_validation_index     OK  steps=7   tokens=29076    peak_ctx=5871    stop=submitted
+    bench03_negative_amounts     OK  steps=6   tokens=20934    peak_ctx=4832    stop=submitted
+    bench04_thousands_sep        OK  steps=8   tokens=30983    peak_ctx=5090    stop=submitted
+    bench05_shared_errors        OK  steps=6   tokens=25805    peak_ctx=6409    stop=submitted
+    bench06_csv_delimiter        OK  steps=6   tokens=22076    peak_ctx=5111    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=18521    peak_ctx=4251    stop=submitted
+    bench08_default_stages       OK  steps=13  tokens=92031    peak_ctx=10166   stop=submitted
+    bench09_project_root         OK  steps=6   tokens=25328    peak_ctx=6079    stop=submitted
+    bench10_deprecated_decorator OK  steps=6   tokens=23862    peak_ctx=5797    stop=submitted
+  run 2/2 -> task4_agent_types/logs/luna_react_thought/bench_full_replay_none_react_thought_20261212_163717_run2
+    bench01_to_str_none          OK  steps=5   tokens=15267    peak_ctx=4233    stop=submitted
+    bench02_validation_index     OK  steps=6   tokens=22901    peak_ctx=5431    stop=submitted
+    bench03_negative_amounts     OK  steps=5   tokens=16582    peak_ctx=4538    stop=submitted
+    bench04_thousands_sep        OK  steps=6   tokens=20736    peak_ctx=4823    stop=submitted
+    bench05_shared_errors        OK  steps=6   tokens=19496    peak_ctx=4494    stop=submitted
+    bench06_csv_delimiter        OK  steps=9   tokens=32915    peak_ctx=5249    stop=submitted
+    bench07_parse_loose          OK  steps=7   tokens=19748    peak_ctx=3862    stop=submitted
+    bench08_default_stages       OK  steps=16  tokens=108135   peak_ctx=9476    stop=submitted
+    bench09_project_root         OK  steps=8   tokens=35993    peak_ctx=6128    stop=submitted
+    bench10_deprecated_decorator OK  steps=8   tokens=45052    peak_ctx=8605    stop=submitted
+
+{
+  "label": "bench_full_replay_none_react_thought",
+  "tasks": 10,
+  "runs": 2,
+  "rows": 20,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 624647,
+  "total_completion_tokens": 23448,
+  "mean_steps": 7.3,
+  "wall_clock_s": 304.3,
+  "calls": 146,
+  "cache_hits": 0
+}
+results: task4_agent_types/results/raw/luna_react_thought.json

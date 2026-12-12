@@ -1,0 +1,38 @@
+  run 1/2 -> task4_agent_types/logs/mini_plan_reflexion/bench_full_replay_none_plan_reflexion_20261212_163717_run1
+    bench01_to_str_none          OK  steps=8   tokens=24142    peak_ctx=4668    stop=submitted
+    bench02_validation_index     OK  steps=9   tokens=35139    peak_ctx=6304    stop=submitted
+    bench03_negative_amounts     FAIL steps=9   tokens=44400    peak_ctx=7270    stop=submitted
+    bench04_thousands_sep        FAIL steps=5   tokens=16173    peak_ctx=4956    stop=submitted
+    bench05_shared_errors        FAIL steps=14  tokens=55185    peak_ctx=7002    stop=submitted
+    bench06_csv_delimiter        OK  steps=6   tokens=17534    peak_ctx=4309    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=16008    peak_ctx=4186    stop=submitted
+    bench08_default_stages       FAIL steps=7   tokens=21379    peak_ctx=4938    stop=submitted
+    bench09_project_root         OK  steps=6   tokens=21625    peak_ctx=5163    stop=submitted
+    bench10_deprecated_decorator OK  steps=10  tokens=45470    peak_ctx=7578    stop=submitted
+  run 2/2 -> task4_agent_types/logs/mini_plan_reflexion/bench_full_replay_none_plan_reflexion_20261212_163717_run2
+    bench01_to_str_none          OK  steps=8   tokens=23174    peak_ctx=4432    stop=submitted
+    bench02_validation_index     OK  steps=9   tokens=27868    peak_ctx=4715    stop=submitted
+    bench03_negative_amounts     FAIL steps=19  tokens=83644    peak_ctx=6692    stop=submitted
+    bench04_thousands_sep        FAIL steps=17  tokens=74940    peak_ctx=7746    stop=submitted
+    bench05_shared_errors        FAIL steps=7   tokens=22962    peak_ctx=5147    stop=submitted
+    bench06_csv_delimiter        OK  steps=7   tokens=20651    peak_ctx=4421    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=15904    peak_ctx=4153    stop=submitted
+    bench08_default_stages       OK  steps=6   tokens=18315    peak_ctx=4812    stop=submitted
+    bench09_project_root         OK  steps=7   tokens=28235    peak_ctx=5761    stop=submitted
+    bench10_deprecated_decorator OK  steps=8   tokens=29409    peak_ctx=5947    stop=submitted
+
+{
+  "label": "bench_full_replay_none_plan_reflexion",
+  "tasks": 10,
+  "runs": 2,
+  "rows": 20,
+  "finished": true,
+  "success_rate": 0.65,
+  "total_prompt_tokens": 615045,
+  "total_completion_tokens": 27112,
+  "mean_steps": 8.7,
+  "wall_clock_s": 449.4,
+  "calls": 210,
+  "cache_hits": 0
+}
+results: task4_agent_types/results/raw/mini_plan_reflexion.json

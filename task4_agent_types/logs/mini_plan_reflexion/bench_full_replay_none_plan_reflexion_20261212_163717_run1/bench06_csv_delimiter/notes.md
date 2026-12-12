@@ -1,0 +1,1 @@
+Fixed delimiter handling in CsvSource. The code was modified to ensure that the provided delimiter argument is used if it is not None; otherwise, it falls back to the delimiter specified in project.toml. This change resolves the bug reported regarding the CsvSource ignoring the delimiter argument.

@@ -1,0 +1,33 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Changed the declaration of errors from a class variable to an instance variable in the Pipeline class: from 'errors: list[str] = []' to 'self.errors: list[str] = []'. This ensures that each instance of the Pipeline class maintains its own errors list, thus preventing errors from other pipeline runs from being reported."
+  ],
+  "wall_clock_s": 9.74,
+  "peak_context_tokens": 6568,
+  "prompt_tokens": 32128,
+  "completion_tokens": 292,
+  "cached_prompt_tokens": 24960,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 9,
+      "with_thought": 0,
+      "thought_chars": 0
+    },
+    "deleted_reasoning_chars": 0
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "lue\": 2}]) == [{\"value\": 2}]\n>       assert pipeline.errors == [\"Broken: broken\"]\nE       AssertionError: assert ['Broken: bro...oken: broken'] == ['Broken: broken']\nE         \nE         Left contains one more item: 'Broken: broken'\nE         Use -v to get more diff\n\ntests/hidden/test_bench05_shared_errors.py:34: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.01s\n"
+  },
+  "success": false
+}

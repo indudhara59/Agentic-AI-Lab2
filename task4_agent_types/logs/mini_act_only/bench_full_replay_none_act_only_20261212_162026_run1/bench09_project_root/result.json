@@ -1,0 +1,33 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed the condition for finding the project.toml file in config.py. Changed from checking for pyproject.toml to project.toml."
+  ],
+  "wall_clock_s": 12.0,
+  "peak_context_tokens": 4086,
+  "prompt_tokens": 27777,
+  "completion_tokens": 291,
+  "cached_prompt_tokens": 22912,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 10,
+      "with_thought": 0,
+      "thought_chars": 0
+    },
+    "deleted_reasoning_chars": 0
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

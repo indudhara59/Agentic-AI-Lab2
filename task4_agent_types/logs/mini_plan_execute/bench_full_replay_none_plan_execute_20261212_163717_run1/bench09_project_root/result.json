@@ -1,0 +1,35 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the reference to 'project.toml' in 'src/lumen/core/config.py' so it is properly detected, resolving the ConfigError. All tests now pass.",
+  "wall_clock_s": 13.5,
+  "peak_context_tokens": 4565,
+  "prompt_tokens": 17613,
+  "completion_tokens": 840,
+  "cached_prompt_tokens": 13312,
+  "calls": 8,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 7,
+      "with_thought": 7,
+      "thought_chars": 1804
+    },
+    "planning": {
+      "plans": 1,
+      "replans": 0,
+      "replans_after_error": 0
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+  },
+  "success": true
+}

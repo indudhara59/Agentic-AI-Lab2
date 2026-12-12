@@ -1,0 +1,1 @@
+Changed the 'to_str' function in 'src/lumen/util/text.py' to return an empty string instead of 'None' when the input is None. Verified that all tests pass successfully after the update.

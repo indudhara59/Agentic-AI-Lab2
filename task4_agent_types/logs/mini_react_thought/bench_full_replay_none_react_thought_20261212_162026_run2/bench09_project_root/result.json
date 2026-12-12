@@ -1,0 +1,30 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "The check for 'pyproject.toml' was corrected to 'project.toml' in 'src/lumen/core/config.py', resolving the ConfigError issue during validation.",
+  "wall_clock_s": 16.87,
+  "peak_context_tokens": 5188,
+  "prompt_tokens": 22255,
+  "completion_tokens": 1078,
+  "cached_prompt_tokens": 16384,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 1,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 9,
+      "with_thought": 9,
+      "thought_chars": 3090
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,1 @@
+The validation failure in tests/unit/test_validation.py was caused by a mismatch in the expected configuration file name. The code was initially checking for 'pyproject.toml' while trying to load 'project.toml'. The code in 'src/lumen/core/config.py' was modified to search for 'project.toml' instead of 'pyproject.toml'. After making this adjustment, all tests passed successfully.

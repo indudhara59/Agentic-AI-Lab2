@@ -1,0 +1,1 @@
+Fixed the ConfigError related to 'project.toml not found' in `src/lumen/core/config.py`. The `project_root()` function was updated to correctly search for `project.toml` instead of `pyproject.toml`. After changes, all tests passed successfully.

@@ -1,0 +1,41 @@
+  run 1/2 -> task4_agent_types/logs/mini_act_only/bench_full_replay_none_act_only_20261212_162026_run1
+[llm_client] RateLimitError, retrying in 60s ...
+    bench01_to_str_none          OK  steps=22  tokens=90926    peak_ctx=9410    stop=submitted
+    bench02_validation_index     OK  steps=14  tokens=37425    peak_ctx=4701    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench03_negative_amounts     FAIL steps=30  tokens=127936   peak_ctx=7029    stop=max_steps
+    bench04_thousands_sep        FAIL steps=8   tokens=16057    peak_ctx=3650    stop=submitted
+    bench05_shared_errors        FAIL steps=9   tokens=32420    peak_ctx=6568    stop=submitted
+    bench06_csv_delimiter        OK  steps=7   tokens=11764    peak_ctx=2477    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=10169    peak_ctx=3050    stop=submitted
+    bench08_default_stages       OK  steps=19  tokens=72612    peak_ctx=6517    stop=submitted
+    bench09_project_root         OK  steps=10  tokens=28068    peak_ctx=4086    stop=submitted
+[llm_client] RateLimitError, retrying in 60s ...
+    bench10_deprecated_decorator FAIL steps=30  tokens=197179   peak_ctx=10688   stop=max_steps
+  run 2/2 -> task4_agent_types/logs/mini_act_only/bench_full_replay_none_act_only_20261212_162026_run2
+    bench01_to_str_none          OK  steps=10  tokens=25484    peak_ctx=4791    stop=submitted
+    bench02_validation_index     OK  steps=10  tokens=21303    peak_ctx=3827    stop=submitted
+    bench03_negative_amounts     FAIL steps=7   tokens=12096    peak_ctx=3173    stop=submitted
+    bench04_thousands_sep        FAIL steps=6   tokens=14292    peak_ctx=3543    stop=submitted
+    bench05_shared_errors        FAIL steps=7   tokens=16918    peak_ctx=3543    stop=submitted
+    bench06_csv_delimiter        OK  steps=7   tokens=13028    peak_ctx=3322    stop=submitted
+    bench07_parse_loose          OK  steps=6   tokens=10248    peak_ctx=3054    stop=submitted
+    bench08_default_stages       OK  steps=12  tokens=34887    peak_ctx=4943    stop=submitted
+    bench09_project_root         OK  steps=8   tokens=16069    peak_ctx=3674    stop=submitted
+    bench10_deprecated_decorator FAIL steps=30  tokens=186101   peak_ctx=12458   stop=max_steps
+
+{
+  "label": "bench_full_replay_none_act_only",
+  "tasks": 10,
+  "runs": 2,
+  "rows": 20,
+  "finished": true,
+  "success_rate": 0.6,
+  "total_prompt_tokens": 962977,
+  "total_completion_tokens": 12005,
+  "mean_steps": 12.9,
+  "wall_clock_s": 536.8,
+  "calls": 258,
+  "cache_hits": 0
+}
+results: task4_agent_types/results/raw/mini_act_only.json

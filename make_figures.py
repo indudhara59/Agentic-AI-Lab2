@@ -63,7 +63,8 @@ def save(fig, folder: Path, name: str):
     folder.mkdir(parents=True, exist_ok=True)
     fig.savefig(folder / name)
     plt.close(fig)
-    print("wrote", (folder / name).relative_to(ROOT))
+    path = folder / name
+    print("wrote", path.relative_to(ROOT) if ROOT in path.parents else path)
 
 
 # ---------------------------------------------------------------- Task 1
@@ -457,8 +458,104 @@ def diagrams():
     save(fig, T2 / "figures", "t2_memory_design.png")
 
 
+# ---------------------------------------------------------------- Task 4
+T4 = ROOT / "task4_agent_types" / "results"
+LOOP_NAME = {"react_thought": "A ReAct (thought)", "act_only": "act-only (ablation)", "reflexion": "B Reflexion",
+             "plan_execute": "C plan-and-execute", "plan_reflexion": "C + B (composition)"}
+LOOP_COLOR = {"react_thought": BLUE, "act_only": GREY, "reflexion": AQUA, "plan_execute": ORANGE,
+              "plan_reflexion": MAGENTA}
+
+
+def loop_of(config: str) -> str:
+    return config.split("_", 1)[1]
+
+
+def task4():
+    if not (T4 / "results_table.csv").exists():
+        return
+    out = T4 / "figures"
+    table = {r["config"]: r for r in rows(T4 / "results_table.csv")}
+    mini = [c for c in ["mini_act_only", "mini_react_thought", "mini_reflexion", "mini_plan_execute",
+                        "mini_plan_reflexion"] if c in table]
+    luna = [c for c in ["luna_act_only", "luna_react_thought"] if c in table]
+
+    # 1. success and cost per successful task, per configuration
+    order = mini + luna
+    fig, ax = plt.subplots(figsize=(9.5, 4.4))
+    for i, c in enumerate(order):
+        r = table[c]
+        ax.barh(i, float(r["success_rate"]), height=0.5, color=LOOP_COLOR[loop_of(c)])
+        runs = [float(x) for x in r["success_per_run"].split("/")]
+        offsets = [(k - (len(runs) - 1) / 2) * 0.13 for k in range(len(runs))]
+        ax.scatter(runs, [i + o for o in offsets], s=34, color="white", edgecolor=TEXT, zorder=3, linewidth=1)
+        cps = r["call_cost_per_successful_task"]
+        ax.text(1.02, i, f"{float(r['success_rate']):.2f}   ${float(cps):.4f} / solved task" if cps else
+                f"{float(r['success_rate']):.2f}", va="center", fontsize=9.5, color=TEXT)
+    ax.set_yticks(range(len(order)), [("mini  " if c.startswith("mini") else "luna  ") + LOOP_NAME[loop_of(c)]
+                                      for c in order])
+    if luna:
+        ax.axhline(len(mini) - 0.5, color="#dddddd", linewidth=1)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 1)
+    ax.set_xlabel("share of the 10 bench tasks solved (hidden tests)")
+    ax.set_title("Task 4 - same tasks, same budget, different loops")
+    grid(ax)
+    note(fig, f"bars: mean over {table[order[0]]['runs']} runs; white dots: each run. Budget per task: 30 steps, "
+              "400k prompt tokens (Reflexion: 3 attempts x 10 steps). Cost: model calls, pricing.json.")
+    save(fig, out, "t4_success_by_loop.png")
+
+    # 2. the two axes
+    pos = {"act_only": (0.08, 0.1), "react_thought": (0.3, 0.18), "plan_execute": (0.8, 0.38),
+           "reflexion": (0.3, 0.85), "plan_reflexion": (0.8, 0.88)}
+    fig, ax = plt.subplots(figsize=(8.5, 6))
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axvline(0.5, color="#eeeeee")
+    ax.axhline(0.5, color="#eeeeee")
+    for c in mini:
+        loop = loop_of(c)
+        x, y = pos[loop]
+        ax.scatter(x, y, s=260, color=LOOP_COLOR[loop], edgecolor="white", linewidth=2, zorder=3)
+        ax.annotate(f"{LOOP_NAME[loop]}\nsolved {float(table[c]['success_rate']):.0%} (mini)", (x, y),
+                    xytext=(14, -4), textcoords="offset points", fontsize=9.5, color=TEXT, va="center")
+    ax.set_xticks([0.05, 0.95], ["eager\n(acts at once)", "deliberate\n(plans first)"])
+    ax.set_yticks([0.05, 0.95], ["commit\n(one try)", "self-correcting\n(evaluates, retries)"])
+    ax.tick_params(length=0)
+    ax.set_title("Task 4 - where our loops sit")
+    note(fig, "Placement by design: thought / plan before acting (x), a grounded evaluation that can reject and "
+              "retry (y). Re-planning gives plan-and-execute some self-correction within one attempt.")
+    save(fig, out, "t4_two_axes.png")
+
+    # 3. success by feedback type (mini)
+    pf = rows(T4 / "per_feedback.csv")
+    kinds = ["failing-test", "issue-only", "misleading"]
+    fig, ax = plt.subplots(figsize=(8.5, 3.9))
+    for x, c in enumerate(mini):
+        for y, k in enumerate(kinds):
+            r = next((r for r in pf if r["config"] == c and r["feedback"] == k), None)
+            if not r:
+                continue
+            v = float(r["success_rate"])
+            shade = SEQ[min(3, round(v * 3))]
+            ax.add_patch(plt.Rectangle((x + 0.04, y + 0.06), 0.92, 0.88, color=shade,
+                                       ec="#dddddd" if v == 0 else shade))
+            ax.text(x + 0.5, y + 0.5, f"{v:.0%}\n(n={r['trajectories']})", ha="center", va="center", fontsize=9,
+                    color="white" if v > 0.83 else TEXT)
+    ax.set_xlim(0, len(mini))
+    ax.set_ylim(len(kinds), 0)
+    ax.set_xticks([i + 0.5 for i in range(len(mini))], [LOOP_NAME[loop_of(c)].replace(" (", "\n(")
+                                                       for c in mini], fontsize=9)
+    ax.set_yticks([i + 0.5 for i in range(len(kinds))], kinds)
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.set_title("Task 4 - success by the kind of feedback the task gives (gpt-4o-mini)")
+    save(fig, out, "t4_by_feedback.png")
+
+
 if __name__ == "__main__":
     diagrams()
     task1()
     task2()
     task3()
+    task4()

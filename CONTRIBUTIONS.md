@@ -18,3 +18,7 @@ _Planned split; update each list to what each person actually did before submitt
 - Task 3: `cost_report.py` (component split, cache statistics, four-term cost model)
 - Task 3: levers (stable-prefix shaping, cascade), retry measurement, `recommendation.md`
 - Video: Task 3 and wrap-up
+
+## Task 4 (optional, all three)
+- Loops: ReAct with thought, act-only ablation, Reflexion, plan-and-execute, composition
+- Grid on gpt-4o-mini and luna, analysis, the two-axes placement

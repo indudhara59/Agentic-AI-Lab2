@@ -10,6 +10,7 @@ from the result tables. Details and the full analysis: the README of each task.
 | Task 1 | How does the agent survive an 8k context window within one task? | Keep the last few steps (P1). It solved the most (0.81) and needed no extra model call. |
 | Task 2 | What should it remember across tasks, and what goes wrong? | Memory saves effort, not success. Without a guard it stored a poisoned rule and acted on it. |
 | Task 3 | What does it cost, and which lever pays? | The person reviewing costs ~6,700x the model calls. Keep luna, keep the prefix stable, skip the cascade. |
+| Task 4 (optional) | Which agent loop, for which task? | On gpt-4o-mini all five loops solve 50-65 % (within noise), at up to 3x different cost. Self-correction can't fix what the checks can't see. |
 
 ---
 
@@ -74,6 +75,25 @@ gpt-4o-mini is not cheaper per task and its wrong fixes on issue-only tasks rais
 provider prefix caching; for long tasks, curate the context *without rewriting the prefix*. Optimise success
 first - one lost success costs more than thousands of tasks' worth of model calls.
 
+## Task 4 (optional) - agent types (bench, 10 tasks x 2 runs; gpt-4o-mini, and luna for A and the ablation)
+
+![success by loop](task4_agent_types/results/figures/t4_success_by_loop.png)
+
+- Same budget for every loop (30 steps, 400k tokens; Reflexion 3 x 10 steps). On gpt-4o-mini the loops solve
+  10-13 of 20 - the differences are within our run-to-run noise; the cost per solved task differs 3x.
+- **Act-only ablation:** deleting the visible reasoning did not hurt (12/20 vs. 10/20 with thoughts) and saved
+  38 % of the tokens. With luna both solve 20/20: its reasoning is hidden and can't be switched off.
+- **Reflexion:** solved only 1 task on a later attempt, and that one had run out of steps, not been
+  corrected. The evaluator rejected attempts only for "not submitted" and accepted 5 wrong fixes - all on
+  issue-only tasks, where the project's tests pass anyway.
+- **Plan-and-execute:** the plan broke (re-plan after a failed tool call) 15 times in 20 runs; most tokens.
+- **Plan + Reflexion:** best success (13/20) at the lowest cost per solved task - short attempts keep the
+  replayed history short.
+
+![two axes](task4_agent_types/results/figures/t4_two_axes.png)
+
+![by feedback](task4_agent_types/results/figures/t4_by_feedback.png)
+
 ## The guiding questions of the lab sheet, answered from our runs
 
 | Question | Our answer (evidence) |
@@ -87,6 +107,9 @@ first - one lost success costs more than thousands of tasks' worth of model call
 | Which component of the bill was bigger than expected? | Human review: $10 per task vs. $0.0015 of model calls. Among the tokens: the replayed history (`t3_bill_terms`, `t3_long_trajectory`). |
 | What does one solved task cost, and how did the levers change that? | $0.0015 in calls for the baseline; stable prefix -32 % on explore, nothing on bench; cascade 5x more (`t3_cost_vs_success`). |
 | What is your least trustworthy number, and why? | The retry comparison (8/10 vs. 6/10): one run each, decided by first-attempt luck. |
+| Which pattern won, and is the difference bigger than the noise? (Task 4) | Plan + Reflexion solved most (13/20) and cheapest, but 10-13 of 20 for all loops is within the noise of 2 runs. |
+| Where did the deliberate pattern break? (Task 4) | 15 re-plans after failed tool calls in 20 plan-and-execute runs; the fixed plan rarely survived a run. |
+| Which pattern for a task with a weak test suite? (Task 4) | Not Reflexion: its evaluator passed every wrong fix on issue-only tasks. An eager loop with the strongest model (luna 20/20). |
 
 ## What we would tell the next team
 
@@ -95,3 +118,4 @@ first - one lost success costs more than thousands of tasks' worth of model call
 3. Memory needs a write policy *and* a guard - "documented in the repo" is not "true".
 4. A stale fact is worse when the agent can make it true again (it recreated the removed script).
 5. Price the person, not only the tokens.
+6. A self-correcting loop is only as good as its evaluator - on a weak test suite it corrects nothing.

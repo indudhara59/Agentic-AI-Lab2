@@ -1,0 +1,30 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 13,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `Pipeline` to read `pipeline.default_stages`, matching the key configured in `project.toml`. The project's checks pass (90 passed, 2 deselected; lint clean), and both integration tests pass.",
+  "wall_clock_s": 28.8,
+  "peak_context_tokens": 10166,
+  "prompt_tokens": 89527,
+  "completion_tokens": 2504,
+  "cached_prompt_tokens": 79412,
+  "calls": 13,
+  "cache_hits": 0,
+  "tool_calls": 24,
+  "tool_errors": 1,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 24,
+      "with_thought": 24,
+      "thought_chars": 4542
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

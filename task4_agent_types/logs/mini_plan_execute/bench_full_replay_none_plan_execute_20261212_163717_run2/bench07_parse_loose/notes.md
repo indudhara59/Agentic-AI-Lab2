@@ -1,0 +1,1 @@
+Fixed a bug in the parse_loose function located in src/lumen/util/dates.py. The function previously mixed up day and month when parsing dates in German format (DD.MM.YYYY). The assignment was corrected to return the date as date(year, month, day). Verified that all tests pass after the fix.

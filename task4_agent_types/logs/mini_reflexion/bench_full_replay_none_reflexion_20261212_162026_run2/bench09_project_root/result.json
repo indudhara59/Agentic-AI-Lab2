@@ -1,0 +1,38 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 10,
+  "stop_reason": "submitted",
+  "submitted": "Changed the `project_root` function in `src/lumen/core/config.py` to check for `project.toml` instead of `pyproject.toml`, resolving the ConfigError.",
+  "wall_clock_s": 18.57,
+  "peak_context_tokens": 5227,
+  "prompt_tokens": 35377,
+  "completion_tokens": 987,
+  "cached_prompt_tokens": 30720,
+  "calls": 10,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 10,
+      "with_thought": 10,
+      "thought_chars": 3314
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 10,
+        "stop": "submitted",
+        "evaluator": "passed"
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

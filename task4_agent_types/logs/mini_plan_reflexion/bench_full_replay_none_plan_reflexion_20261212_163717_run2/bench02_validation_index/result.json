@@ -1,0 +1,43 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Fix validation error reporting in validate_all function to correctly show record numbers (TASK-ID: bench02_validation_index).",
+  "wall_clock_s": 20.41,
+  "peak_context_tokens": 4715,
+  "prompt_tokens": 26621,
+  "completion_tokens": 1247,
+  "cached_prompt_tokens": 17536,
+  "calls": 11,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 9,
+      "with_thought": 9,
+      "thought_chars": 2427
+    },
+    "planning": {
+      "plans": 1,
+      "replans": 1,
+      "replans_after_error": 0
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 9,
+        "stop": "submitted",
+        "evaluator": "passed"
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+  },
+  "success": true
+}

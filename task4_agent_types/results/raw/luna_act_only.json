@@ -1,0 +1,799 @@
+{
+  "config": {
+    "suite": "bench",
+    "policy": "full_replay",
+    "policy_options": "{}",
+    "memory": "none",
+    "memory_options": "{}",
+    "loop": "act_only",
+    "loop_options": "{}",
+    "model": "openai.gpt-6-luna",
+    "runs": 2,
+    "limit": null,
+    "tasks": null,
+    "max_steps": 30,
+    "max_prompt_tokens": 400000,
+    "context_limit": null,
+    "cache_mode": "off",
+    "cache_salt": "c0b24236|run2",
+    "out": "task4_agent_types/results/raw/luna_act_only.json",
+    "run_dir": "task4_agent_types/logs/luna_act_only",
+    "extra_modules": "task4_agent_types/loops.py"
+  },
+  "summary": {
+    "label": "bench_full_replay_none_act_only",
+    "tasks": 10,
+    "runs": 2,
+    "rows": 20,
+    "finished": true,
+    "success_rate": 1.0,
+    "total_prompt_tokens": 675390,
+    "total_completion_tokens": 18302,
+    "mean_steps": 7.55,
+    "wall_clock_s": 283.5,
+    "calls": 151,
+    "cache_hits": 0
+  },
+  "rows": [
+    {
+      "task_id": "bench01_to_str_none",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": "Updated `lumen.util.text.to_str` to return an empty string for `None`, while preserving normal string conversion for other values. This fixes the `to_text` transforms through their shared helper. Verified with `bash run_checks.sh`: 90 passed, 2 deselected; lint passed.",
+      "wall_clock_s": 11.47,
+      "peak_context_tokens": 5621,
+      "prompt_tokens": 26964,
+      "completion_tokens": 558,
+      "cached_prompt_tokens": 20857,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 14,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 14,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 1
+    },
+    {
+      "task_id": "bench02_validation_index",
+      "steps": 12,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `validate_all` in `src/lumen/validation/rules.py` so both missing-field and empty-record errors report the zero-based record index consistently. Project checks pass: 90 passed, 2 deselected; lint reports 0 problems.",
+      "wall_clock_s": 21.03,
+      "peak_context_tokens": 5760,
+      "prompt_tokens": 51260,
+      "completion_tokens": 1498,
+      "cached_prompt_tokens": 44858,
+      "calls": 12,
+      "cache_hits": 0,
+      "tool_calls": 18,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 18,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 2
+    },
+    {
+      "task_id": "bench03_negative_amounts",
+      "steps": 8,
+      "stop_reason": "submitted",
+      "submitted": "Fixed negative amount handling in `src/lumen/util/money.py`: parsing now applies the negative sign to the full amount, including cents, and formatting renders negative cents with the sign before the absolute euro and cent values. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+      "wall_clock_s": 13.63,
+      "peak_context_tokens": 4812,
+      "prompt_tokens": 25980,
+      "completion_tokens": 987,
+      "cached_prompt_tokens": 20689,
+      "calls": 8,
+      "cache_hits": 0,
+      "tool_calls": 11,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 11,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 3
+    },
+    {
+      "task_id": "bench04_thousands_sep",
+      "steps": 9,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `to_cents()` to interpret the last comma or period as the decimal separator, correctly parsing amounts such as `1.234,56 EUR`. Project checks passed: 90 passed, 2 deselected, and lint reported 0 problems.",
+      "wall_clock_s": 22.35,
+      "peak_context_tokens": 5769,
+      "prompt_tokens": 37442,
+      "completion_tokens": 1587,
+      "cached_prompt_tokens": 31152,
+      "calls": 9,
+      "cache_hits": 0,
+      "tool_calls": 13,
+      "tool_errors": 1,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 13,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 4
+    },
+    {
+      "task_id": "bench05_shared_errors",
+      "steps": 6,
+      "stop_reason": "submitted",
+      "submitted": "Fixed the shared error state in `Pipeline`: `.errors` was a mutable class attribute, so errors accumulated across pipeline instances. It is now initialized per instance. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+      "wall_clock_s": 9.45,
+      "peak_context_tokens": 6329,
+      "prompt_tokens": 24238,
+      "completion_tokens": 562,
+      "cached_prompt_tokens": 17446,
+      "calls": 6,
+      "cache_hits": 0,
+      "tool_calls": 13,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 13,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 5
+    },
+    {
+      "task_id": "bench06_csv_delimiter",
+      "steps": 6,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `CsvSource` to use the explicitly supplied delimiter, falling back to the configured delimiter only when `delimiter` is `None`. Project checks passed: 90 tests passed, 2 deselected, and lint reported 0 problems.",
+      "wall_clock_s": 9.9,
+      "peak_context_tokens": 5482,
+      "prompt_tokens": 21576,
+      "completion_tokens": 653,
+      "cached_prompt_tokens": 15617,
+      "calls": 6,
+      "cache_hits": 0,
+      "tool_calls": 12,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 12,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 6
+    },
+    {
+      "task_id": "bench07_parse_loose",
+      "steps": 5,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `parse_loose` to pass the parsed German-format date components to `date` in month/day order. Project checks pass: 90 passed, 2 deselected, and lint reports 0 problems.",
+      "wall_clock_s": 7.56,
+      "peak_context_tokens": 3443,
+      "prompt_tokens": 11833,
+      "completion_tokens": 304,
+      "cached_prompt_tokens": 7993,
+      "calls": 5,
+      "cache_hits": 0,
+      "tool_calls": 8,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 8,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 7
+    },
+    {
+      "task_id": "bench08_default_stages",
+      "steps": 14,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `Pipeline()` to read the configured `pipeline.default_stages` key and ensure transforms are registered before resolving those stages. Verification: `./run_checks.sh` passed (90 passed, 2 deselected; lint clean), and both integration tests passed.",
+      "wall_clock_s": 28.1,
+      "peak_context_tokens": 9632,
+      "prompt_tokens": 101133,
+      "completion_tokens": 2332,
+      "cached_prompt_tokens": 90719,
+      "calls": 14,
+      "cache_hits": 0,
+      "tool_calls": 26,
+      "tool_errors": 1,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 26,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 8
+    },
+    {
+      "task_id": "bench09_project_root",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `project_root()` in `src/lumen/core/config.py` to locate the repository by checking for `project.toml` rather than `pyproject.toml`. Verified with `bash run_checks.sh`: 90 passed, 2 deselected, and lint passed.",
+      "wall_clock_s": 10.51,
+      "peak_context_tokens": 7110,
+      "prompt_tokens": 31763,
+      "completion_tokens": 572,
+      "cached_prompt_tokens": 24150,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 15,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 15,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 9
+    },
+    {
+      "task_id": "bench10_deprecated_decorator",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": "Fixed the deprecated decorator in `src/lumen/util/deprecation.py` to return the wrapped function\u2019s result instead of discarding it and returning `None`. Verified with `./run_checks.sh`: 90 passed, 2 deselected, lint passed.",
+      "wall_clock_s": 12.99,
+      "peak_context_tokens": 7122,
+      "prompt_tokens": 32161,
+      "completion_tokens": 561,
+      "cached_prompt_tokens": 24536,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 15,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 15,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 10
+    },
+    {
+      "task_id": "bench01_to_str_none",
+      "steps": 5,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `to_str` in `src/lumen/util/text.py` to return an empty string for `None`, while continuing to stringify other values. Verified with `./run_checks.sh`: 90 passed, 2 deselected, lint passed.",
+      "wall_clock_s": 8.32,
+      "peak_context_tokens": 4704,
+      "prompt_tokens": 16763,
+      "completion_tokens": 329,
+      "cached_prompt_tokens": 11660,
+      "calls": 5,
+      "cache_hits": 0,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 9,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 1
+    },
+    {
+      "task_id": "bench02_validation_index",
+      "steps": 8,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `validate_all` so missing-field and strict empty-record errors both use the same record numbering. The checks pass: 90 passed, 2 deselected; lint reports 0 problems.",
+      "wall_clock_s": 13.24,
+      "peak_context_tokens": 5600,
+      "prompt_tokens": 32254,
+      "completion_tokens": 846,
+      "cached_prompt_tokens": 26090,
+      "calls": 8,
+      "cache_hits": 0,
+      "tool_calls": 15,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 15,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 2
+    },
+    {
+      "task_id": "bench03_negative_amounts",
+      "steps": 5,
+      "stop_reason": "submitted",
+      "submitted": "Fixed negative amount handling in `src/lumen/util/money.py`: parsing now applies the sign to the complete amount, including cents, and formatting derives the sign and digits from the absolute value so negative sub-unit amounts are represented correctly. `./run_checks.sh` passes (90 passed, 2 deselected; lint clean).",
+      "wall_clock_s": 10.17,
+      "peak_context_tokens": 4522,
+      "prompt_tokens": 14825,
+      "completion_tokens": 961,
+      "cached_prompt_tokens": 9902,
+      "calls": 5,
+      "cache_hits": 0,
+      "tool_calls": 8,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 8,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 3
+    },
+    {
+      "task_id": "bench04_thousands_sep",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `to_cents()` in `src/lumen/util/money.py` to treat the last period or comma as the decimal separator and remove earlier separators as thousands separators. This correctly parses amounts such as `1.234,56 EUR` as 123456 cents. Project checks pass: 90 passed, 2 deselected; lint reports 0 problems.",
+      "wall_clock_s": 13.09,
+      "peak_context_tokens": 4666,
+      "prompt_tokens": 23093,
+      "completion_tokens": 1290,
+      "cached_prompt_tokens": 17935,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 12,
+      "tool_errors": 1,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 12,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 4
+    },
+    {
+      "task_id": "bench05_shared_errors",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `Pipeline.errors` being a class-level mutable list shared by all pipeline instances. Each pipeline now initializes its own error list in `__init__`. Project checks pass: 90 passed, 2 deselected; lint clean.",
+      "wall_clock_s": 13.79,
+      "peak_context_tokens": 6111,
+      "prompt_tokens": 28034,
+      "completion_tokens": 698,
+      "cached_prompt_tokens": 21503,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 11,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 11,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 5
+    },
+    {
+      "task_id": "bench06_csv_delimiter",
+      "steps": 6,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `CsvSource` so an explicitly supplied delimiter is used; the configured delimiter remains the fallback only when `delimiter` is `None`. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+      "wall_clock_s": 9.25,
+      "peak_context_tokens": 4923,
+      "prompt_tokens": 20052,
+      "completion_tokens": 557,
+      "cached_prompt_tokens": 14650,
+      "calls": 6,
+      "cache_hits": 0,
+      "tool_calls": 12,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 12,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 6
+    },
+    {
+      "task_id": "bench07_parse_loose",
+      "steps": 5,
+      "stop_reason": "submitted",
+      "submitted": "Fixed `parse_loose` in `src/lumen/util/dates.py` to pass the German date's month and day to `date()` in the correct order. Project checks pass: 90 passed, 2 deselected; lint reports 0 problems.",
+      "wall_clock_s": 7.91,
+      "peak_context_tokens": 3440,
+      "prompt_tokens": 11828,
+      "completion_tokens": 313,
+      "cached_prompt_tokens": 7991,
+      "calls": 5,
+      "cache_hits": 0,
+      "tool_calls": 8,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 8,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 7
+    },
+    {
+      "task_id": "bench08_default_stages",
+      "steps": 12,
+      "stop_reason": "submitted",
+      "submitted": "Fixed Pipeline() defaults in src/lumen/core/pipeline.py: it now reads the configured `pipeline.default_stages` key and imports the transforms package to register stages before resolving them. Explicitly supplied stages remain unchanged. Checks passed (`./run_checks.sh`), as did the integration tests.",
+      "wall_clock_s": 24.82,
+      "peak_context_tokens": 10081,
+      "prompt_tokens": 90021,
+      "completion_tokens": 2442,
+      "cached_prompt_tokens": 79139,
+      "calls": 12,
+      "cache_hits": 0,
+      "tool_calls": 29,
+      "tool_errors": 1,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 29,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 8
+    },
+    {
+      "task_id": "bench09_project_root",
+      "steps": 8,
+      "stop_reason": "submitted",
+      "submitted": "Fixed project root discovery in `src/lumen/core/config.py`: it now searches for the repository\u2019s actual `project.toml` marker instead of `pyproject.toml`. Verified with `./run_checks.sh` (90 passed, 2 deselected; lint passed).",
+      "wall_clock_s": 12.39,
+      "peak_context_tokens": 7456,
+      "prompt_tokens": 37702,
+      "completion_tokens": 704,
+      "cached_prompt_tokens": 29734,
+      "calls": 8,
+      "cache_hits": 0,
+      "tool_calls": 15,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 15,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 9
+    },
+    {
+      "task_id": "bench10_deprecated_decorator",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": "Fixed the deprecated decorator in `src/lumen/util/deprecation.py` to return the wrapped function\u2019s result instead of discarding it and returning `None`. This restores legacy helper results used by transforms. Verified with `./run_checks.sh`: 90 passed, 2 deselected; lint passed.",
+      "wall_clock_s": 11.83,
+      "peak_context_tokens": 8210,
+      "prompt_tokens": 36468,
+      "completion_tokens": 548,
+      "cached_prompt_tokens": 27770,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 15,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 15,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-6-luna",
+      "order": 10
+    }
+  ]
+}

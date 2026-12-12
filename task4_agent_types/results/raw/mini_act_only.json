@@ -1,0 +1,830 @@
+{
+  "config": {
+    "suite": "bench",
+    "policy": "full_replay",
+    "policy_options": "{}",
+    "memory": "none",
+    "memory_options": "{}",
+    "loop": "act_only",
+    "loop_options": "{}",
+    "model": "openai.gpt-4o-mini",
+    "runs": 2,
+    "limit": null,
+    "tasks": null,
+    "max_steps": 30,
+    "max_prompt_tokens": 400000,
+    "context_limit": null,
+    "cache_mode": "off",
+    "cache_salt": "5f96f242|run2",
+    "out": "task4_agent_types/results/raw/mini_act_only.json",
+    "run_dir": "task4_agent_types/logs/mini_act_only",
+    "extra_modules": "task4_agent_types/loops.py"
+  },
+  "summary": {
+    "label": "bench_full_replay_none_act_only",
+    "tasks": 10,
+    "runs": 2,
+    "rows": 20,
+    "finished": true,
+    "success_rate": 0.6,
+    "total_prompt_tokens": 962977,
+    "total_completion_tokens": 12005,
+    "mean_steps": 12.9,
+    "wall_clock_s": 536.8,
+    "calls": 258,
+    "cache_hits": 0
+  },
+  "rows": [
+    {
+      "task_id": "bench01_to_str_none",
+      "steps": 22,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Fixed the to_str function to return an empty string if the value is None instead of 'None'.",
+        "Modified the return statement in src/lumen/util/text.py. Now, it checks for None values."
+      ],
+      "wall_clock_s": 89.37,
+      "peak_context_tokens": 9410,
+      "prompt_tokens": 90031,
+      "completion_tokens": 895,
+      "cached_prompt_tokens": 78592,
+      "calls": 22,
+      "cache_hits": 0,
+      "tool_calls": 22,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 22,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 914
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 1
+    },
+    {
+      "task_id": "bench02_validation_index",
+      "steps": 14,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Fixed validation report to correctly reference the record number by changing index from 1-based to 0-based in src/lumen/validation/rules.py. All tests passed."
+      ],
+      "wall_clock_s": 19.65,
+      "peak_context_tokens": 4701,
+      "prompt_tokens": 36800,
+      "completion_tokens": 625,
+      "cached_prompt_tokens": 31104,
+      "calls": 14,
+      "cache_hits": 0,
+      "tool_calls": 14,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 14,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 1028
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 2
+    },
+    {
+      "task_id": "bench03_negative_amounts",
+      "steps": 30,
+      "stop_reason": "max_steps",
+      "submitted": null,
+      "wall_clock_s": 97.47,
+      "peak_context_tokens": 7029,
+      "prompt_tokens": 127054,
+      "completion_tokens": 882,
+      "cached_prompt_tokens": 118144,
+      "calls": 30,
+      "cache_hits": 0,
+      "tool_calls": 30,
+      "tool_errors": 8,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 30,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "detail": " + to_cents(\"-12,50\") == 0\nE       AssertionError: assert (1250 + -1150) == 0\nE        +  where 1250 = to_cents('12,50')\nE        +  and   -1150 = to_cents('-12,50')\n\ntests/hidden/test_bench03_negative_amounts.py:17: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_parsed\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_formatted\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_refund_cancels_payment\n3 failed, 1 passed in 0.02s\n"
+      },
+      "success": false,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 3
+    },
+    {
+      "task_id": "bench04_thousands_sep",
+      "steps": 8,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Fixed parsing of euro amounts in src/lumen/util/money.py by changing the order of the replacement for thousands and decimal separators."
+      ],
+      "wall_clock_s": 11.37,
+      "peak_context_tokens": 3650,
+      "prompt_tokens": 15550,
+      "completion_tokens": 507,
+      "cached_prompt_tokens": 10752,
+      "calls": 8,
+      "cache_hits": 0,
+      "tool_calls": 8,
+      "tool_errors": 1,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 8,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 1312
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "detail": "cents(\"12,50\") == 1250\n        assert to_cents(\"12.50\") == 1250\n        assert to_cents(\"7\") == 700\n        assert to_cents(\"0,05\") == 5\n>       assert to_cents(\"-1.234,56\") == -123456\nE       AssertionError: assert -123 == -123456\nE        +  where -123 = to_cents('-1.234,56')\n\ntests/hidden/test_bench04_thousands_sep.py:15: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench04_thousands_sep.py::test_thousands_separators\nFAILED tests/hidden/test_bench04_thousands_sep.py::test_simple_amounts_still_work\n2 failed in 0.01s\n"
+      },
+      "success": false,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 4
+    },
+    {
+      "task_id": "bench05_shared_errors",
+      "steps": 9,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Changed the declaration of errors from a class variable to an instance variable in the Pipeline class: from 'errors: list[str] = []' to 'self.errors: list[str] = []'. This ensures that each instance of the Pipeline class maintains its own errors list, thus preventing errors from other pipeline runs from being reported."
+      ],
+      "wall_clock_s": 9.74,
+      "peak_context_tokens": 6568,
+      "prompt_tokens": 32128,
+      "completion_tokens": 292,
+      "cached_prompt_tokens": 24960,
+      "calls": 9,
+      "cache_hits": 0,
+      "tool_calls": 9,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 9,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "detail": "lue\": 2}]) == [{\"value\": 2}]\n>       assert pipeline.errors == [\"Broken: broken\"]\nE       AssertionError: assert ['Broken: bro...oken: broken'] == ['Broken: broken']\nE         \nE         Left contains one more item: 'Broken: broken'\nE         Use -v to get more diff\n\ntests/hidden/test_bench05_shared_errors.py:34: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.01s\n"
+      },
+      "success": false,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 5
+    },
+    {
+      "task_id": "bench06_csv_delimiter",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Fixed CsvSource to correctly use the provided delimiter argument instead of defaulting to the project.toml value when provided."
+      ],
+      "wall_clock_s": 11.67,
+      "peak_context_tokens": 2477,
+      "prompt_tokens": 11378,
+      "completion_tokens": 386,
+      "cached_prompt_tokens": 8448,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 7,
+      "tool_errors": 1,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 7,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 702
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 6
+    },
+    {
+      "task_id": "bench07_parse_loose",
+      "steps": 6,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Fixed date parsing in parse_loose function to correctly handle German format (DD.MM.YYYY)."
+      ],
+      "wall_clock_s": 7.52,
+      "peak_context_tokens": 3050,
+      "prompt_tokens": 9906,
+      "completion_tokens": 263,
+      "cached_prompt_tokens": 6400,
+      "calls": 6,
+      "cache_hits": 0,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 6,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 436
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 7
+    },
+    {
+      "task_id": "bench08_default_stages",
+      "steps": 19,
+      "stop_reason": "submitted",
+      "submitted": "Fixed the pipeline's default stage configuration in src/lumen/core/pipeline.py to use 'pipeline.default_stages'. All tests passed successfully.",
+      "wall_clock_s": 24.5,
+      "peak_context_tokens": 6517,
+      "prompt_tokens": 71529,
+      "completion_tokens": 1083,
+      "cached_prompt_tokens": 64128,
+      "calls": 19,
+      "cache_hits": 0,
+      "tool_calls": 20,
+      "tool_errors": 6,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 20,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 8
+    },
+    {
+      "task_id": "bench09_project_root",
+      "steps": 10,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Fixed the condition for finding the project.toml file in config.py. Changed from checking for pyproject.toml to project.toml."
+      ],
+      "wall_clock_s": 12.0,
+      "peak_context_tokens": 4086,
+      "prompt_tokens": 27777,
+      "completion_tokens": 291,
+      "cached_prompt_tokens": 22912,
+      "calls": 10,
+      "cache_hits": 0,
+      "tool_calls": 10,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 10,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 9
+    },
+    {
+      "task_id": "bench10_deprecated_decorator",
+      "steps": 30,
+      "stop_reason": "max_steps",
+      "submitted": null,
+      "wall_clock_s": 95.77,
+      "peak_context_tokens": 10688,
+      "prompt_tokens": 195764,
+      "completion_tokens": 1415,
+      "cached_prompt_tokens": 174464,
+      "calls": 30,
+      "cache_hits": 0,
+      "tool_calls": 32,
+      "tool_errors": 8,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 32,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 1923
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "hidden_ok": false,
+        "project_tests_ok": false,
+        "detail": "URES ===================================\n______________ test_deprecated_functions_still_return_their_value ______________\n\n    def test_deprecated_functions_still_return_their_value():\n>       assert coerce({\"a\": 1}) == {\"a\": \"1\"}\nE       AssertionError: assert None == {'a': '1'}\nE        +  where None = coerce({'a': 1})\n\ntests/hidden/test_bench10_deprecated_decorator.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench10_deprecated_decorator.py::test_deprecated_functions_still_return_their_value\n1 failed in 0.02s\n"
+      },
+      "success": false,
+      "run": 1,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 10
+    },
+    {
+      "task_id": "bench01_to_str_none",
+      "steps": 10,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Updated the to_str function in src/lumen/util/text.py to return an empty string instead of 'None' for None inputs. Verified that all tests pass."
+      ],
+      "wall_clock_s": 10.92,
+      "peak_context_tokens": 4791,
+      "prompt_tokens": 25095,
+      "completion_tokens": 389,
+      "cached_prompt_tokens": 19584,
+      "calls": 10,
+      "cache_hits": 0,
+      "tool_calls": 13,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 13,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 1
+    },
+    {
+      "task_id": "bench02_validation_index",
+      "steps": 10,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Changed validation error message in function validate_all to report the correct record number."
+      ],
+      "wall_clock_s": 14.84,
+      "peak_context_tokens": 3827,
+      "prompt_tokens": 20669,
+      "completion_tokens": 634,
+      "cached_prompt_tokens": 15232,
+      "calls": 10,
+      "cache_hits": 0,
+      "tool_calls": 10,
+      "tool_errors": 1,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 10,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 1557
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 2
+    },
+    {
+      "task_id": "bench03_negative_amounts",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Fixed incorrect formatting of negative amounts in the money helper function `format_cents` in `src/lumen/util/money.py`."
+      ],
+      "wall_clock_s": 8.11,
+      "peak_context_tokens": 3173,
+      "prompt_tokens": 11883,
+      "completion_tokens": 213,
+      "cached_prompt_tokens": 8064,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 7,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 7,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "detail": " + to_cents(\"-12,50\") == 0\nE       AssertionError: assert (1250 + -1150) == 0\nE        +  where 1250 = to_cents('12,50')\nE        +  and   -1150 = to_cents('-12,50')\n\ntests/hidden/test_bench03_negative_amounts.py:17: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_parsed\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_negative_amounts_are_formatted\nFAILED tests/hidden/test_bench03_negative_amounts.py::test_refund_cancels_payment\n3 failed, 1 passed in 0.02s\n"
+      },
+      "success": false,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 3
+    },
+    {
+      "task_id": "bench04_thousands_sep",
+      "steps": 6,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Fixed the bug in the amount parsing by changing the order of replacement for thousands and decimal separators in the 'to_cents' function. All checks passed."
+      ],
+      "wall_clock_s": 9.94,
+      "peak_context_tokens": 3543,
+      "prompt_tokens": 13827,
+      "completion_tokens": 465,
+      "cached_prompt_tokens": 9600,
+      "calls": 6,
+      "cache_hits": 0,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 6,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 1381
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "detail": "cents(\"12,50\") == 1250\n        assert to_cents(\"12.50\") == 1250\n        assert to_cents(\"7\") == 700\n        assert to_cents(\"0,05\") == 5\n>       assert to_cents(\"-1.234,56\") == -123456\nE       AssertionError: assert -123 == -123456\nE        +  where -123 = to_cents('-1.234,56')\n\ntests/hidden/test_bench04_thousands_sep.py:15: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench04_thousands_sep.py::test_thousands_separators\nFAILED tests/hidden/test_bench04_thousands_sep.py::test_simple_amounts_still_work\n2 failed in 0.01s\n"
+      },
+      "success": false,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 4
+    },
+    {
+      "task_id": "bench05_shared_errors",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Updated the Pipeline class in src/lumen/core/pipeline.py to clarify that the errors list is for current pipeline execution."
+      ],
+      "wall_clock_s": 8.86,
+      "peak_context_tokens": 3543,
+      "prompt_tokens": 16716,
+      "completion_tokens": 202,
+      "cached_prompt_tokens": 12544,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 7,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 7,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "hidden_ok": false,
+        "project_tests_ok": true,
+        "detail": "lue\": 2}]) == [{\"value\": 2}]\n>       assert pipeline.errors == [\"Broken: broken\"]\nE       AssertionError: assert ['Broken: bro...oken: broken'] == ['Broken: broken']\nE         \nE         Left contains one more item: 'Broken: broken'\nE         Use -v to get more diff\n\ntests/hidden/test_bench05_shared_errors.py:34: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_belong_to_their_pipeline\nFAILED tests/hidden/test_bench05_shared_errors.py::test_errors_are_still_collected\n2 failed in 0.01s\n"
+      },
+      "success": false,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 5
+    },
+    {
+      "task_id": "bench06_csv_delimiter",
+      "steps": 7,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Fixed the delimiter argument in the CsvSource class to correctly prioritize the argument over the project config value, ensuring that it now processes CSV files using the provided delimiter."
+      ],
+      "wall_clock_s": 10.34,
+      "peak_context_tokens": 3322,
+      "prompt_tokens": 12590,
+      "completion_tokens": 438,
+      "cached_prompt_tokens": 8704,
+      "calls": 7,
+      "cache_hits": 0,
+      "tool_calls": 7,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 7,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 904
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 6
+    },
+    {
+      "task_id": "bench07_parse_loose",
+      "steps": 6,
+      "stop_reason": "submitted",
+      "submitted": "Fixed the date parsing issue in parse_loose function by changing the order of year, day, and month to year, month, day.",
+      "wall_clock_s": 8.5,
+      "peak_context_tokens": 3054,
+      "prompt_tokens": 9914,
+      "completion_tokens": 334,
+      "cached_prompt_tokens": 6400,
+      "calls": 6,
+      "cache_hits": 0,
+      "tool_calls": 6,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 6,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 698
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 7
+    },
+    {
+      "task_id": "bench08_default_stages",
+      "steps": 12,
+      "stop_reason": "submitted",
+      "submitted": [
+        "The issue was caused by the key to retrieve default stages from the configuration; it was incorrectly referenced as 'pipeline.default_stage' instead of 'pipeline.default_stages'. This has been fixed in the 'src/lumen/core/pipeline.py' file."
+      ],
+      "wall_clock_s": 15.03,
+      "peak_context_tokens": 4943,
+      "prompt_tokens": 34361,
+      "completion_tokens": 526,
+      "cached_prompt_tokens": 27648,
+      "calls": 12,
+      "cache_hits": 0,
+      "tool_calls": 12,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 12,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 721
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 8
+    },
+    {
+      "task_id": "bench09_project_root",
+      "steps": 8,
+      "stop_reason": "submitted",
+      "submitted": [
+        "Fixed issue in src/lumen/core/config.py where it was incorrectly looking for 'pyproject.toml' instead of 'project.toml' causing a ConfigError."
+      ],
+      "wall_clock_s": 8.08,
+      "peak_context_tokens": 3674,
+      "prompt_tokens": 15832,
+      "completion_tokens": 237,
+      "cached_prompt_tokens": 11520,
+      "calls": 8,
+      "cache_hits": 0,
+      "tool_calls": 8,
+      "tool_errors": 0,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 8,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 0
+      },
+      "memory_stats": {},
+      "check": {
+        "success": true,
+        "hidden_ok": true,
+        "project_tests_ok": true,
+        "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+      },
+      "success": true,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 9
+    },
+    {
+      "task_id": "bench10_deprecated_decorator",
+      "steps": 30,
+      "stop_reason": "max_steps",
+      "submitted": null,
+      "wall_clock_s": 51.04,
+      "peak_context_tokens": 12458,
+      "prompt_tokens": 184173,
+      "completion_tokens": 1928,
+      "cached_prompt_tokens": 170112,
+      "calls": 30,
+      "cache_hits": 0,
+      "tool_calls": 38,
+      "tool_errors": 6,
+      "policy_stats": {
+        "thoughts": {
+          "calls": 38,
+          "with_thought": 0,
+          "thought_chars": 0
+        },
+        "deleted_reasoning_chars": 1155
+      },
+      "memory_stats": {},
+      "check": {
+        "success": false,
+        "hidden_ok": false,
+        "project_tests_ok": false,
+        "detail": "=============\n______ ERROR collecting tests/hidden/test_bench10_deprecated_decorator.py ______\ntests/hidden/test_bench10_deprecated_decorator.py:1: in <module>\n    from lumen.util.legacy import coerce\nsrc/lumen/util/legacy.py:13: in <module>\n    @deprecated(removed_in=\"3.0\")\n     ^^^^^^^^^^\nE   NameError: name 'deprecated' is not defined\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench10_deprecated_decorator.py - NameError: name 'de...\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s\n"
+      },
+      "success": false,
+      "run": 2,
+      "suite": "bench",
+      "policy": "full_replay",
+      "memory": "none",
+      "loop": "act_only",
+      "model": "openai.gpt-4o-mini",
+      "order": 10
+    }
+  ]
+}

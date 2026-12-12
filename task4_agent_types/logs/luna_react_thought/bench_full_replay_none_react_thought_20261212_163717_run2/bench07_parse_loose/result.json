@@ -1,0 +1,30 @@
+{
+  "task_id": "bench07_parse_loose",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `parse_loose` in `src/lumen/util/dates.py` to construct dotted dates as year, month, day, so `25.12.2026` parses correctly. Verification: `bash run_checks.sh` passed (90 tests; lint clean).",
+  "wall_clock_s": 12.29,
+  "peak_context_tokens": 3862,
+  "prompt_tokens": 19072,
+  "completion_tokens": 676,
+  "cached_prompt_tokens": 15589,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 7,
+      "with_thought": 7,
+      "thought_chars": 1634
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

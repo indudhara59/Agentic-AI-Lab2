@@ -1,0 +1,1 @@
+Modified the CsvSource class in src/lumen/io_/csv_source.py to correctly handle the delimiter parameter. Previously, the delimiter specified during initialization was being ignored in favor of the value defined in project.toml. The updated implementation now prioritizes the user-specified delimiter, ensuring it is properly used when reading CSV files.

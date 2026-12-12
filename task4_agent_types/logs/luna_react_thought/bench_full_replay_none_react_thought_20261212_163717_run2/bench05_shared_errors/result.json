@@ -1,0 +1,30 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `Pipeline.errors` being shared across instances by initializing a fresh error list in each pipeline\u2019s constructor. Verified with `./run_checks.sh`: 90 tests passed and lint passed.",
+  "wall_clock_s": 15.02,
+  "peak_context_tokens": 4494,
+  "prompt_tokens": 18805,
+  "completion_tokens": 691,
+  "cached_prompt_tokens": 14673,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 8,
+      "with_thought": 8,
+      "thought_chars": 1575
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

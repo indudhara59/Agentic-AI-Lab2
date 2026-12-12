@@ -1,0 +1,38 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 19,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Removed deprecated 'flatten_record' usage from the following files:",
+    "1. src/lumen/transforms/scale_value.py",
+    "2. src/lumen/transforms/scale_price.py",
+    "3. src/lumen/transforms/clip_max_score.py",
+    "4. src/lumen/transforms/drop_field_value.py",
+    "5. src/lumen/transforms/offset_score.py",
+    "All tests have successfully passed after the modifications."
+  ],
+  "wall_clock_s": 50.2,
+  "peak_context_tokens": 15385,
+  "prompt_tokens": 157446,
+  "completion_tokens": 2697,
+  "cached_prompt_tokens": 143360,
+  "calls": 19,
+  "cache_hits": 0,
+  "tool_calls": 28,
+  "tool_errors": 1,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 28,
+      "with_thought": 28,
+      "thought_chars": 8513
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": true,
+    "detail": "URES ===================================\n______________ test_deprecated_functions_still_return_their_value ______________\n\n    def test_deprecated_functions_still_return_their_value():\n>       assert coerce({\"a\": 1}) == {\"a\": \"1\"}\nE       AssertionError: assert None == {'a': '1'}\nE        +  where None = coerce({'a': 1})\n\ntests/hidden/test_bench10_deprecated_decorator.py:6: AssertionError\n=========================== short test summary info ============================\nFAILED tests/hidden/test_bench10_deprecated_decorator.py::test_deprecated_functions_still_return_their_value\n1 failed in 0.01s\n"
+  },
+  "success": false
+}

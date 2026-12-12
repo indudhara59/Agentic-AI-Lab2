@@ -1,0 +1,35 @@
+{
+  "task_id": "bench09_project_root",
+  "steps": 11,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the configuration loading in `src/lumen/core/config.py` to correctly look for `project.toml`, resolving the issue with validation failures.",
+  "wall_clock_s": 24.86,
+  "peak_context_tokens": 5770,
+  "prompt_tokens": 32572,
+  "completion_tokens": 1586,
+  "cached_prompt_tokens": 22528,
+  "calls": 13,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 12,
+      "with_thought": 12,
+      "thought_chars": 3360
+    },
+    "planning": {
+      "plans": 1,
+      "replans": 1,
+      "replans_after_error": 0
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

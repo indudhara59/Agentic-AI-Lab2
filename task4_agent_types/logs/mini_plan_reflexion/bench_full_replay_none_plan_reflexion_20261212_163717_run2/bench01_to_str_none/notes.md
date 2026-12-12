@@ -1,0 +1,1 @@
+Changed the 'to_str' function in 'src/lumen/util/text.py' to return an empty string when the input value is None, instead of converting it to the string 'None'. This fix addresses a bug where empty fields contained the text 'None' after transformation.

@@ -1,0 +1,1 @@
+Fixed the path resolution logic for `project.toml` in `src/lumen/core/config.py`. The original code was checking for `pyproject.toml` in parent directories, which caused a `ConfigError` when running tests since the file is actually named `project.toml`. Modified the `project_root()` function to check directly for `project.toml` in the appropriate directory, resolving the issue.

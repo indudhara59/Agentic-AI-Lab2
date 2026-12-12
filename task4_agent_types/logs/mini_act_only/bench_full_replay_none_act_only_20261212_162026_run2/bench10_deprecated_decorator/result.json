@@ -1,0 +1,31 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 30,
+  "stop_reason": "max_steps",
+  "submitted": null,
+  "wall_clock_s": 51.04,
+  "peak_context_tokens": 12458,
+  "prompt_tokens": 184173,
+  "completion_tokens": 1928,
+  "cached_prompt_tokens": 170112,
+  "calls": 30,
+  "cache_hits": 0,
+  "tool_calls": 38,
+  "tool_errors": 6,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 38,
+      "with_thought": 0,
+      "thought_chars": 0
+    },
+    "deleted_reasoning_chars": 1155
+  },
+  "memory_stats": {},
+  "check": {
+    "success": false,
+    "hidden_ok": false,
+    "project_tests_ok": false,
+    "detail": "=============\n______ ERROR collecting tests/hidden/test_bench10_deprecated_decorator.py ______\ntests/hidden/test_bench10_deprecated_decorator.py:1: in <module>\n    from lumen.util.legacy import coerce\nsrc/lumen/util/legacy.py:13: in <module>\n    @deprecated(removed_in=\"3.0\")\n     ^^^^^^^^^^\nE   NameError: name 'deprecated' is not defined\n=========================== short test summary info ============================\nERROR tests/hidden/test_bench10_deprecated_decorator.py - NameError: name 'de...\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.04s\n"
+  },
+  "success": false
+}

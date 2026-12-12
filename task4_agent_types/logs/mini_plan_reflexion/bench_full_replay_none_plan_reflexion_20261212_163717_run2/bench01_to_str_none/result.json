@@ -1,0 +1,43 @@
+{
+  "task_id": "bench01_to_str_none",
+  "steps": 8,
+  "stop_reason": "submitted",
+  "submitted": "Changed 'to_str' function to return an empty string for None inputs, fixing the bug where None was converted to 'None'.",
+  "wall_clock_s": 16.31,
+  "peak_context_tokens": 4432,
+  "prompt_tokens": 22342,
+  "completion_tokens": 832,
+  "cached_prompt_tokens": 18176,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 8,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 8,
+      "with_thought": 8,
+      "thought_chars": 1498
+    },
+    "planning": {
+      "plans": 1,
+      "replans": 0,
+      "replans_after_error": 0
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 8,
+        "stop": "submitted",
+        "evaluator": "passed"
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

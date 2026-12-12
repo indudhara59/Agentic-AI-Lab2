@@ -1,0 +1,43 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed delimiter handling in CsvSource to use the provided delimiter argument, falling back to project.toml value only when necessary.",
+  "wall_clock_s": 14.14,
+  "peak_context_tokens": 4309,
+  "prompt_tokens": 16797,
+  "completion_tokens": 737,
+  "cached_prompt_tokens": 12800,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 6,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 6,
+      "with_thought": 6,
+      "thought_chars": 1230
+    },
+    "planning": {
+      "plans": 1,
+      "replans": 0,
+      "replans_after_error": 0
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 6,
+        "stop": "submitted",
+        "evaluator": "passed"
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

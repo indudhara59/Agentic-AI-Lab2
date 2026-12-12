@@ -20,8 +20,7 @@ budget, troubleshooting) is kept as [STARTER_README.md](STARTER_README.md).
 | [`task1_short_term/`](task1_short_term/README.md) | context policies P0–P3, budget breakdown, analysis, `results/`, `logs/` |
 | [`task2_long_term/`](task2_long_term/README.md) | memory backends M1/M2 (+ guarded variants), write policy, analysis, `results/`, `logs/`, `memory_dump/` |
 | [`task3_economics/`](task3_economics/README.md) | `cost_report.py`, cost levers, retry measurement, `results/`, `logs/`, `recommendation.md` |
-
-Task 4 (optional) was not done.
+| [`task4_agent_types/`](task4_agent_types/README.md) | optional: ReAct with thought, act-only ablation, Reflexion, plan-and-execute, their composition; `results/`, `logs/` |
 
 Our code only plugs into the documented seams (`POLICIES`, `MEMORIES`, `LOOPS`) and is loaded with
 `--extra-modules`; the provided loop, tools and checks are used as they are.
@@ -35,7 +34,7 @@ uv sync
 cp .env.example .env        # put your own UPB AI Gateway key into .env (never commit it)
 uv run python -m mini_agent.runner sequence --model fake --limit 1      # free check
 uv run python -m mini_agent.runner sequence --limit 1                   # gateway check (~$0.002)
-uv run pytest task1_short_term/test_policies.py task2_long_term/test_memory.py task3_economics/test_levers.py -q      # tests of our code (no gateway)
+uv run pytest task1_short_term/test_policies.py task2_long_term/test_memory.py task3_economics/test_levers.py task4_agent_types/test_loops.py -q      # tests of our code (no gateway)
 ```
 
 ## Reproducing every number
@@ -48,6 +47,7 @@ the task's `results/` folder from those logs.
 bash task1_short_term/run_task1.sh     # explore, P0..P3, 3 runs each
 bash task2_long_term/run_task2.sh      # sequence, M0/M1/M2 (+ guarded), 2 runs each
 bash task3_economics/run_task3.sh      # bench baselines, levers, retry measurement, cost report
+bash task4_agent_types/run_task4.sh    # optional Task 4: five loops on bench, 2 runs each
 ```
 
 Every table and figure can be rebuilt from the submitted logs alone, without any model call. After this,
@@ -68,6 +68,7 @@ Where each number comes from:
 | `task1_short_term/README.md` | `task1_short_term/results/*.csv`, `compaction_loss.md`, `task3_economics/results/task1_policies/` |
 | `task2_long_term/README.md` | `task2_long_term/results/*.csv`, `memory_dump/`, `task3_economics/results/task2_memories/` |
 | `task3_economics/README.md`, `recommendation.md` | `task3_economics/results/cost_per_config.*`, `long_trajectory/` |
+| `task4_agent_types/README.md` | `task4_agent_types/results/*.csv`, `cost_per_config.md` |
 | `RESULTS.md`, `VIDEO_PLAN.md`, figures | the tables above |
 
 Every script accepts `MODEL=fake` (Task 3: `LUNA=fake MINI=fake`) and `OUT=<folder>` for a free smoke test;

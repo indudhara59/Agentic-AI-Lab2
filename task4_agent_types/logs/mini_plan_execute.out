@@ -1,0 +1,38 @@
+  run 1/2 -> task4_agent_types/logs/mini_plan_execute/bench_full_replay_none_plan_execute_20261212_163717_run1
+    bench01_to_str_none          OK  steps=7   tokens=19636    peak_ctx=4255    stop=submitted
+    bench02_validation_index     FAIL steps=30  tokens=246814   peak_ctx=14611   stop=max_steps
+    bench03_negative_amounts     FAIL steps=17  tokens=100966   peak_ctx=9796    stop=submitted
+    bench04_thousands_sep        FAIL steps=22  tokens=195569   peak_ctx=14360   stop=submitted
+    bench05_shared_errors        OK  steps=24  tokens=213826   peak_ctx=16340   stop=submitted
+    bench06_csv_delimiter        OK  steps=6   tokens=17925    peak_ctx=4385    stop=submitted
+    bench07_parse_loose          OK  steps=7   tokens=20474    peak_ctx=4601    stop=submitted
+    bench08_default_stages       OK  steps=6   tokens=18314    peak_ctx=4810    stop=submitted
+    bench09_project_root         OK  steps=7   tokens=18453    peak_ctx=4565    stop=submitted
+    bench10_deprecated_decorator FAIL steps=30  tokens=363685   peak_ctx=20369   stop=max_steps
+  run 2/2 -> task4_agent_types/logs/mini_plan_execute/bench_full_replay_none_plan_execute_20261212_163717_run2
+    bench01_to_str_none          OK  steps=8   tokens=23170    peak_ctx=4482    stop=submitted
+    bench02_validation_index     FAIL steps=30  tokens=222015   peak_ctx=14509   stop=max_steps
+    bench03_negative_amounts     FAIL steps=7   tokens=31130    peak_ctx=6849    stop=submitted
+    bench04_thousands_sep        FAIL steps=5   tokens=17056    peak_ctx=5275    stop=submitted
+    bench05_shared_errors        FAIL steps=6   tokens=21364    peak_ctx=5689    stop=submitted
+    bench06_csv_delimiter        OK  steps=6   tokens=17533    peak_ctx=4321    stop=submitted
+    bench07_parse_loose          OK  steps=7   tokens=19544    peak_ctx=4232    stop=submitted
+    bench08_default_stages       OK  steps=7   tokens=21559    peak_ctx=4895    stop=submitted
+    bench09_project_root         OK  steps=11  tokens=34158    peak_ctx=5770    stop=submitted
+    bench10_deprecated_decorator FAIL steps=28  tokens=415841   peak_ctx=30343   stop=token_budget
+
+{
+  "label": "bench_full_replay_none_plan_execute",
+  "tasks": 10,
+  "runs": 2,
+  "rows": 20,
+  "finished": true,
+  "success_rate": 0.55,
+  "total_prompt_tokens": 1987794,
+  "total_completion_tokens": 51238,
+  "mean_steps": 13.55,
+  "wall_clock_s": 866.9,
+  "calls": 313,
+  "cache_hits": 0
+}
+results: task4_agent_types/results/raw/mini_plan_execute.json

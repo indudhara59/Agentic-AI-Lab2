@@ -1,0 +1,1 @@
+Mistake in 'src/lumen/core/pipeline.py': Used 'self' in class scope instead of instance method while initializing 'errors'. Need to ensure that 'self.errors' is initialized inside '__init__' to avoid scope issues.

@@ -1,0 +1,33 @@
+{
+  "task_id": "bench06_csv_delimiter",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": [
+    "Fixed CsvSource to correctly use the provided delimiter argument instead of defaulting to the project.toml value when provided."
+  ],
+  "wall_clock_s": 11.67,
+  "peak_context_tokens": 2477,
+  "prompt_tokens": 11378,
+  "completion_tokens": 386,
+  "cached_prompt_tokens": 8448,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 7,
+  "tool_errors": 1,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 7,
+      "with_thought": 0,
+      "thought_chars": 0
+    },
+    "deleted_reasoning_chars": 702
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 7,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `Pipeline.errors` being a class-level mutable list shared by all pipeline instances. Each pipeline now initializes its own error list in `__init__`. Project checks pass: 90 passed, 2 deselected; lint clean.",
+  "wall_clock_s": 13.79,
+  "peak_context_tokens": 6111,
+  "prompt_tokens": 28034,
+  "completion_tokens": 698,
+  "cached_prompt_tokens": 21503,
+  "calls": 7,
+  "cache_hits": 0,
+  "tool_calls": 11,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 11,
+      "with_thought": 0,
+      "thought_chars": 0
+    },
+    "deleted_reasoning_chars": 0
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

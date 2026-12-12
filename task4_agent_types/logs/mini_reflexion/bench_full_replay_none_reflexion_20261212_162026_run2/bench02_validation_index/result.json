@@ -1,0 +1,38 @@
+{
+  "task_id": "bench02_validation_index",
+  "steps": 9,
+  "stop_reason": "submitted",
+  "submitted": "Fixed the record indexing in `src/lumen/validation/rules.py` in the `validate_all` function.",
+  "wall_clock_s": 17.16,
+  "peak_context_tokens": 5663,
+  "prompt_tokens": 27906,
+  "completion_tokens": 847,
+  "cached_prompt_tokens": 22656,
+  "calls": 9,
+  "cache_hits": 0,
+  "tool_calls": 9,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 9,
+      "with_thought": 9,
+      "thought_chars": 2926
+    },
+    "attempts": [
+      {
+        "attempt": 1,
+        "steps": 9,
+        "stop": "submitted",
+        "evaluator": "passed"
+      }
+    ]
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

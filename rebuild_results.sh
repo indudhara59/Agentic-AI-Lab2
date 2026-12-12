@@ -22,5 +22,11 @@ uv run python task3_economics/cost_report.py task3_economics/logs/explore_p2_res
 uv run python task3_economics/cost_report.py task1_short_term/logs --out task3_economics/results/task1_policies
 uv run python task3_economics/cost_report.py task2_long_term/logs --out task3_economics/results/task2_memories
 
+# Task 4: cost tables and loop analysis
+if [[ -d task4_agent_types/logs ]]; then
+  uv run python task3_economics/cost_report.py task4_agent_types/logs/*/ --out task4_agent_types/results
+  uv run python -m task4_agent_types.analyze --logs task4_agent_types/logs --out task4_agent_types/results
+fi
+
 # all figures
 uv run --with matplotlib python make_figures.py

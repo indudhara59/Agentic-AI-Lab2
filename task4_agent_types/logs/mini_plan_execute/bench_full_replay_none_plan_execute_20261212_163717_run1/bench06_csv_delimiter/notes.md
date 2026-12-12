@@ -1,0 +1,1 @@
+Fixed bug in CsvSource class where the delimiter argument was ignored. The delimiter now properly takes precedence over the default value retrieved from project.toml. Adjusted the initialization in src/lumen/io_/csv_source.py to check if the provided delimiter is None before falling back to the configuration.

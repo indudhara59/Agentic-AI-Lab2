@@ -1,0 +1,1 @@
+Explored `validate_all` and `required_fields` functions. `validate_all` reports the index + 1 which should be correct. No callers found direct in the source files, need to check if the tests reveal any issues with input records.

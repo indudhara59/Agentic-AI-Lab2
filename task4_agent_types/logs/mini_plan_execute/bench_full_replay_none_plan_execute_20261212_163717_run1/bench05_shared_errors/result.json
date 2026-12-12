@@ -1,0 +1,35 @@
+{
+  "task_id": "bench05_shared_errors",
+  "steps": 24,
+  "stop_reason": "submitted",
+  "submitted": "The `Pipeline` class was modified to change the `errors` list from a class attribute to an instance attribute by initializing it in the `__init__` method. This ensures that errors are specific to each pipeline instance, resolving the issue of shared error reporting.",
+  "wall_clock_s": 64.21,
+  "peak_context_tokens": 16340,
+  "prompt_tokens": 209634,
+  "completion_tokens": 4192,
+  "cached_prompt_tokens": 166016,
+  "calls": 28,
+  "cache_hits": 0,
+  "tool_calls": 24,
+  "tool_errors": 3,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 24,
+      "with_thought": 24,
+      "thought_chars": 6618
+    },
+    "planning": {
+      "plans": 1,
+      "replans": 3,
+      "replans_after_error": 2
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+  },
+  "success": true
+}

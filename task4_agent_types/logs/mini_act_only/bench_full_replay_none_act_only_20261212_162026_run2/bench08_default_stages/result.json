@@ -1,0 +1,33 @@
+{
+  "task_id": "bench08_default_stages",
+  "steps": 12,
+  "stop_reason": "submitted",
+  "submitted": [
+    "The issue was caused by the key to retrieve default stages from the configuration; it was incorrectly referenced as 'pipeline.default_stage' instead of 'pipeline.default_stages'. This has been fixed in the 'src/lumen/core/pipeline.py' file."
+  ],
+  "wall_clock_s": 15.03,
+  "peak_context_tokens": 4943,
+  "prompt_tokens": 34361,
+  "completion_tokens": 526,
+  "cached_prompt_tokens": 27648,
+  "calls": 12,
+  "cache_hits": 0,
+  "tool_calls": 12,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 12,
+      "with_thought": 0,
+      "thought_chars": 0
+    },
+    "deleted_reasoning_chars": 721
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.06s\n"
+  },
+  "success": true
+}

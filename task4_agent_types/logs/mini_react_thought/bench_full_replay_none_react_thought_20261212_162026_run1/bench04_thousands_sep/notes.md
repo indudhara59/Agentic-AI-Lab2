@@ -1,0 +1,1 @@
+Fixed the issue with parsing monetary amounts in the `to_cents` function in `src/lumen/util/money.py`. Updated the logic to correctly handle amounts formatted like '1.234,56 EUR' by ensuring that the last period is treated as a decimal separator and removing thousands separators correctly. All tests passed after the fix.

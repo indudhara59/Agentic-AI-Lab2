@@ -1,0 +1,30 @@
+{
+  "task_id": "bench10_deprecated_decorator",
+  "steps": 6,
+  "stop_reason": "submitted",
+  "submitted": "Fixed `src/lumen/util/deprecation.py`: the deprecated decorator now returns the wrapped function\u2019s result instead of discarding it and returning `None`. This restores legacy helper results for transforms while preserving the deprecation warning.\n\nVerification: `./run_checks.sh` passed (90 passed, 2 deselected; lint: 0 problems).",
+  "wall_clock_s": 10.24,
+  "peak_context_tokens": 5797,
+  "prompt_tokens": 23106,
+  "completion_tokens": 756,
+  "cached_prompt_tokens": 17641,
+  "calls": 6,
+  "cache_hits": 0,
+  "tool_calls": 10,
+  "tool_errors": 0,
+  "policy_stats": {
+    "thoughts": {
+      "calls": 10,
+      "with_thought": 10,
+      "thought_chars": 1758
+    }
+  },
+  "memory_stats": {},
+  "check": {
+    "success": true,
+    "hidden_ok": true,
+    "project_tests_ok": true,
+    "detail": "........................................................................ [ 80%]\n..................                                                       [100%]\n90 passed, 2 deselected in 0.05s\n"
+  },
+  "success": true
+}

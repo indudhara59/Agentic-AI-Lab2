@@ -1,0 +1,38 @@
+  run 1/2 -> task4_agent_types/logs/luna_act_only/bench_full_replay_none_act_only_20261212_165144_run1
+    bench01_to_str_none          OK  steps=7   tokens=27522    peak_ctx=5621    stop=submitted
+    bench02_validation_index     OK  steps=12  tokens=52758    peak_ctx=5760    stop=submitted
+    bench03_negative_amounts     OK  steps=8   tokens=26967    peak_ctx=4812    stop=submitted
+    bench04_thousands_sep        OK  steps=9   tokens=39029    peak_ctx=5769    stop=submitted
+    bench05_shared_errors        OK  steps=6   tokens=24800    peak_ctx=6329    stop=submitted
+    bench06_csv_delimiter        OK  steps=6   tokens=22229    peak_ctx=5482    stop=submitted
+    bench07_parse_loose          OK  steps=5   tokens=12137    peak_ctx=3443    stop=submitted
+    bench08_default_stages       OK  steps=14  tokens=103465   peak_ctx=9632    stop=submitted
+    bench09_project_root         OK  steps=7   tokens=32335    peak_ctx=7110    stop=submitted
+    bench10_deprecated_decorator OK  steps=7   tokens=32722    peak_ctx=7122    stop=submitted
+  run 2/2 -> task4_agent_types/logs/luna_act_only/bench_full_replay_none_act_only_20261212_165144_run2
+    bench01_to_str_none          OK  steps=5   tokens=17092    peak_ctx=4704    stop=submitted
+    bench02_validation_index     OK  steps=8   tokens=33100    peak_ctx=5600    stop=submitted
+    bench03_negative_amounts     OK  steps=5   tokens=15786    peak_ctx=4522    stop=submitted
+    bench04_thousands_sep        OK  steps=7   tokens=24383    peak_ctx=4666    stop=submitted
+    bench05_shared_errors        OK  steps=7   tokens=28732    peak_ctx=6111    stop=submitted
+    bench06_csv_delimiter        OK  steps=6   tokens=20609    peak_ctx=4923    stop=submitted
+    bench07_parse_loose          OK  steps=5   tokens=12141    peak_ctx=3440    stop=submitted
+    bench08_default_stages       OK  steps=12  tokens=92463    peak_ctx=10081   stop=submitted
+    bench09_project_root         OK  steps=8   tokens=38406    peak_ctx=7456    stop=submitted
+    bench10_deprecated_decorator OK  steps=7   tokens=37016    peak_ctx=8210    stop=submitted
+
+{
+  "label": "bench_full_replay_none_act_only",
+  "tasks": 10,
+  "runs": 2,
+  "rows": 20,
+  "finished": true,
+  "success_rate": 1.0,
+  "total_prompt_tokens": 675390,
+  "total_completion_tokens": 18302,
+  "mean_steps": 7.55,
+  "wall_clock_s": 283.5,
+  "calls": 151,
+  "cache_hits": 0
+}
+results: task4_agent_types/results/raw/luna_act_only.json

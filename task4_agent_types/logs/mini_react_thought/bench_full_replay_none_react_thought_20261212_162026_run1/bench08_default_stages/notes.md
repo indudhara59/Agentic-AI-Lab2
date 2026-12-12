@@ -1,0 +1,1 @@
+Modified 'src/lumen/core/pipeline.py' to log loaded stages for debugging purposes regarding the default pipeline's behavior. Verified that all tests passed successfully after the modification.
