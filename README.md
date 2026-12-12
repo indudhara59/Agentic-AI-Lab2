@@ -4,9 +4,11 @@ Agentic Software Engineering, WS 2026/27, Paderborn University.
 
 | Member | Matriculation number |
 |---|---|
-| Indudhara Swamy Vivekananda | _to fill in_ |
-| Pawankumar Ravish | _to fill in_ |
-| Santosh Jayanth Amara | _to fill in_ |
+| Indudhara Swamy Vivekananda | 4106839 |
+| Santosh Jayanth Amara | 4108313 |
+
+Group 28 has two members: the other members left the group during the semester, so the two of us did the
+whole lab (see [CONTRIBUTIONS.md](CONTRIBUTIONS.md)).
 
 **Start here: [RESULTS.md](RESULTS.md)** - every result on one page, with figures.
 Who did what: [CONTRIBUTIONS.md](CONTRIBUTIONS.md). Video outline: [VIDEO_PLAN.md](VIDEO_PLAN.md). The provided starter README (gateway access, models,

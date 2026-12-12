@@ -6,19 +6,19 @@ from the submitted logs. Speak in your own words - these are talking points, not
 
 | Time | Part | Speaker | Show on screen |
 |---|---|---|---|
-| 0:00-0:25 | Intro | Indudhara | title slide: group 28, three names, setup line |
+| 0:00-0:25 | Intro | Indudhara | title slide: group 28, both names, setup line |
 | 0:25-2:45 | Task 1 | Indudhara | `t1_policies_diagram`, `t1_success_by_policy`, `t1_context_budget`, one compaction excerpt |
-| 2:45-5:05 | Task 2 | Pawankumar | `t2_memory_design`, `t2_tokens_along_sequence`, `t2_memory_timeline`, a `memory_dump/` excerpt |
+| 2:45-5:05 | Task 2 | Santosh | `t2_memory_design`, `t2_tokens_along_sequence`, `t2_memory_timeline`, a `memory_dump/` excerpt |
 | 5:05-7:25 | Task 3 | Santosh | `t3_long_trajectory`, `t3_cost_vs_success`, `t3_lever_prefix_cache`, `t3_bill_terms`, recommendation |
-| 7:25-8:25 | Task 4 | Santosh or Pawankumar | `t4_two_axes`, `t4_success_by_loop` (the results table) |
-| 8:25-9:15 | Wrap-up | all three, ~15 s each | lessons, AI usage statement, who did what |
+| 7:25-8:25 | Task 4 | Indudhara | `t4_two_axes`, `t4_success_by_loop` (the results table) |
+| 8:25-9:15 | Wrap-up | both, ~25 s each | lessons, AI usage statement, who did what |
 
 Keep 10 s spare. Record each part separately and cut them together; check the final length.
 
 Timing is tight: cut the talking points to what fits, keep every required item.
 
 ## 0:00 Intro
-- "Group 28: Indudhara Swamy Vivekananda, Pawankumar Ravish, Santosh Jayanth Amara."
+- "Group 28: Indudhara Swamy Vivekananda and Santosh Jayanth Amara." (The other members left the group.)
 - Setup: `gpt-6-luna` for everything, `gpt-4o-mini` in Task 3; response cache off for measured runs;
   3 runs per policy in Task 1, 2 per mechanism in Task 2, 2 per configuration in Task 3 (1 for the retry loops).
 
@@ -84,6 +84,6 @@ Timing is tight: cut the talking points to what fits, keep every required item.
 - Who did what - one sentence each, matching `CONTRIBUTIONS.md`.
 
 ## Before uploading
-- [ ] length <= 10:00, 720p or more, audio audible, all three voices
+- [ ] length <= 10:00, 720p or more, audio audible, both voices
 - [ ] file name `group-28_lab2_video.mp4`, uploaded separately (not in the ZIP)
-- [ ] matriculation numbers in `README.md`, `CONTRIBUTIONS.md` updated, then `bash make_submission.sh`
+- [x] matriculation numbers in `README.md`, `CONTRIBUTIONS.md` filled in (check the hours), then `bash make_submission.sh`
